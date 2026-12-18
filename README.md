@@ -3,11 +3,36 @@
 **DAP EDA Notebooks:** [proposal/DAP_IEDA_Template.ipynb](proposal/DAP_IEDA_Template.ipynb) (main EDA) [proposal/FAILED_edas.ipynb](proposal/FAILED_edas.ipynb) (failed Last.fm tag fetch) and [proposal/explorations_eda.ipynb](proposal/explorations_eda.ipynb) (coverage of Spotify audio features, AcousticBrainz and the Million Playlist Dataset; needs `kagglehub`). [proposal/acousticbrainz_eda.ipynb](proposal/acousticbrainz_eda.ipynb) explores every AcousticBrainz field for the 1,000-song lyrics sample (needs `pyarrow`).
 ## Data
 
-Datasets aren't committed to git. Download them from the sources below into `data/raw/`.
+### Bronze
 
-- **MuSe**: download from [Kaggle](https://www.kaggle.com/datasets/cakiki/muse-the-musical-sentiment-dataset). Paper: [Akiki & Burghardt, 2020](http://ceur-ws.org/Vol-2723/short26.pdf). Licence: CC BY 4.0.
-- **EmpatheticDialogues**: download from [GitHub](https://github.com/facebookresearch/EmpatheticDialogues). Paper: [Rashkin et al., 2019](https://arxiv.org/abs/1811.00207). Licence: CC BY-NC 4.0 (non-commercial, don't republish).
-- **LRCLIB** (lyrics): no download. The EDA notebook fetches lyrics from the [LRCLIB API](https://lrclib.net) (free, no key) and caches them in `data/raw/lrclib/`. Lyrics are copyrighted: never commit or print them.
+Run from repo root:
+
+**MuSe** ([Kaggle](https://www.kaggle.com/datasets/cakiki/muse-the-musical-sentiment-dataset)). Gives `data/raw/muse/muse_v3.csv`.
+
+```sh
+kaggle datasets download cakiki/muse-the-musical-sentiment-dataset -p data/raw/muse --unzip
+```
+
+**EmpatheticDialogues** ([GitHub](https://github.com/facebookresearch/EmpatheticDialogues)). Gives `data/raw/empatheticdialogues/{train,valid,test}.csv`.
+
+```sh
+mkdir -p data/raw
+curl -L https://dl.fbaipublicfiles.com/parlai/empatheticdialogues/empatheticdialogues.tar.gz | tar -xz -C data/raw
+```
+
+**LRCLIB** ([API](https://lrclib.net), no key). Needs MuSe first. Searches LRCLIB for each MuSe song and appends to `data/raw/lrclib/muse.jsonl`. About 1 song per second; re-runs skip cached songs and retry failed ones.
+
+```sh
+python scripts/fetch_lrclib.py              # 1,000-song sample (seed 42)
+python scripts/fetch_lrclib.py --sample 200 # first 200 songs of the same sample
+python scripts/fetch_lrclib.py --all        # all 90,001 songs
+```
+
+`--start I --end J` (row positions, end excluded). Each range writes its own `data/raw/lrclib/muse_I-J.jsonl`:
+
+```sh
+python scripts/fetch_lrclib.py --all --start 0 --end 30000
+```
 
 ## EDA
 

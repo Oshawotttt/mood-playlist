@@ -1,0 +1,109 @@
+import argparse
+import json
+import re
+import time
+import unicodedata
+import urllib.parse
+import urllib.request
+from urllib.error import HTTPError, URLError
+
+from common import RAW, SAMPLE_SIZE, load_muse, muse_sample
+
+LRCLIB_CACHE = RAW / "lrclib" / "muse.jsonl"
+LYRIC_FIELDS = {"plainLyrics", "syncedLyrics", "lyricsfile"}
+REQUIRED_COLS = ["lastfm_url", "artist", "track"]
+
+
+def norm(name):
+    name = unicodedata.normalize("NFKD", str(name)).encode("ascii", "ignore").decode().lower()
+    name = re.sub(r"\(.*?\)|\[.*?\]| - .*$", "", name)
+    return re.sub(r"[^a-z0-9]+", " ", name).strip()
+
+
+class LrclibClient:
+    def __init__(self, cache=LRCLIB_CACHE, user_agent="MoodMix-student-project/0.1", delay=1.0, retries=5):
+        self.cache = cache
+        self.user_agent = user_agent
+        self.delay = delay
+        self.retries = retries
+
+    def fetch_one(self, artist, track):
+        query = urllib.parse.urlencode({"artist_name": artist, "track_name": track})
+        request = urllib.request.Request(f"https://lrclib.net/api/search?{query}",
+                                         headers={"User-Agent": self.user_agent})
+        for attempt in range(self.retries):
+            try:
+                with urllib.request.urlopen(request, timeout=30) as r:
+                    return json.load(r)
+            except HTTPError as e:
+                error = {"error": e.code}
+                if e.code < 500 and e.code != 429:
+                    return error
+            except (URLError, TimeoutError, ValueError) as e:
+                error = {"error": -1, "message": str(e)}
+            time.sleep(2 ** attempt)
+        return error
+
+    def to_record(self, row, response):
+        if isinstance(response, dict):
+            return {"lastfm_url": row.lastfm_url, **response}
+        artist, track = norm(row.artist), norm(row.track)
+        matches = [{"id": c.get("id"), "plainLyrics": c["plainLyrics"]} for c in response
+                   if norm(c.get("artistName") or "") == artist
+                   and norm(c.get("trackName") or "") == track
+                   and (c.get("plainLyrics") or "").strip()]
+        return {"lastfm_url": row.lastfm_url,
+                "candidates": [{k: v for k, v in c.items() if k not in LYRIC_FIELDS} for c in response],
+                "matches": matches}
+
+    def cached_keys(self):
+        if not self.cache.exists():
+            return set()
+        with self.cache.open(encoding="utf-8") as f:
+            records = {r["lastfm_url"]: r for r in map(json.loads, f)}
+        return {k for k, r in records.items() if "error" not in r}
+
+    def fetch_all(self, songs):
+        missing = [c for c in REQUIRED_COLS if c not in songs.columns]
+        if missing:
+            raise ValueError(f"songs is missing columns: {missing}")
+        done = self.cached_keys()
+        todo = songs[~songs["lastfm_url"].isin(done)]
+        self.cache.parent.mkdir(parents=True, exist_ok=True)
+        with self.cache.open("a", encoding="utf-8") as f:
+            for i, row in enumerate(todo.itertuples(), 1):
+                started = time.monotonic()
+                record = self.to_record(row, self.fetch_one(row.artist, row.track))
+                f.write(json.dumps(record, ensure_ascii=False) + "\n")
+                f.flush()
+                if i % 100 == 0:
+                    print(f"{i}/{len(todo)} fetched")
+                time.sleep(max(0, self.delay - (time.monotonic() - started)))
+        print(f"{len(songs) - len(todo):,} already cached, {len(todo):,} fetched now -> {self.cache}")
+
+
+def parse_args():
+    parser = argparse.ArgumentParser(description="Fetch LRCLIB lyrics for MuSe songs.")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--sample", type=int, default=SAMPLE_SIZE, metavar="N")
+    mode.add_argument("--all", action="store_true")
+    parser.add_argument("--start", type=int, metavar="I")
+    parser.add_argument("--end", type=int, metavar="J")
+    return parser.parse_args()
+
+
+def main():
+    args = parse_args()
+    muse = load_muse()
+    songs = muse if args.all else muse_sample(muse, args.sample)
+    cache = LRCLIB_CACHE
+    if args.start is not None or args.end is not None:
+        start = args.start or 0
+        end = len(songs) if args.end is None else min(args.end, len(songs))
+        songs = songs.iloc[start:end]
+        cache = LRCLIB_CACHE.with_name(f"muse_{start}-{end}.jsonl")
+    LrclibClient(cache=cache).fetch_all(songs)
+
+
+if __name__ == "__main__":
+    main()
