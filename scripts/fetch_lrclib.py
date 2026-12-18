@@ -9,7 +9,7 @@ from urllib.error import HTTPError, URLError
 
 from common import RAW, SAMPLE_SIZE, load_muse, muse_sample
 
-LRCLIB_CACHE = RAW / "lrclib" / "muse.jsonl"
+LRCLIB_DIR = RAW / "lrclib"
 LYRIC_FIELDS = {"plainLyrics", "syncedLyrics", "lyricsfile"}
 REQUIRED_COLS = ["lastfm_url", "artist", "track"]
 
@@ -21,7 +21,7 @@ def norm(name):
 
 
 class LrclibClient:
-    def __init__(self, cache=LRCLIB_CACHE, user_agent="MoodMix-student-project/0.1", delay=1.0, retries=5):
+    def __init__(self, cache=LRCLIB_DIR / f"muse_sample{SAMPLE_SIZE}.jsonl", user_agent="MoodMix-student-project/0.1", delay=1.0, retries=5):
         self.cache = cache
         self.user_agent = user_agent
         self.delay = delay
@@ -96,12 +96,13 @@ def main():
     args = parse_args()
     muse = load_muse()
     songs = muse if args.all else muse_sample(muse, args.sample)
-    cache = LRCLIB_CACHE
+    name = "muse_all" if args.all else f"muse_sample{args.sample}"
     if args.start is not None or args.end is not None:
         start = args.start or 0
         end = len(songs) if args.end is None else min(args.end, len(songs))
         songs = songs.iloc[start:end]
-        cache = LRCLIB_CACHE.with_name(f"muse_{start}-{end}.jsonl")
+        name += f"_{start}-{end}"
+    cache = LRCLIB_DIR / f"{name}.jsonl"
     LrclibClient(cache=cache).fetch_all(songs)
 
 
