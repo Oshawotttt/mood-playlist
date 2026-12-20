@@ -13,10 +13,6 @@ def lyric_matches(record):
     return [m for m in record.get("matches") or [] if (m.get("plainLyrics") or "").strip()]
 
 
-def has_lyrics(record):
-    return bool(lyric_matches(record))
-
-
 def word_key(text):
     return " ".join(re.findall(r"[a-z0-9']+", text.lower()))
 
