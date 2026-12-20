@@ -7,11 +7,12 @@ import urllib.parse
 import urllib.request
 from urllib.error import HTTPError, URLError
 
-from common import RAW, SAMPLE_SIZE, load_muse, muse_sample
+from common import RAW, SAMPLE_SEED, SAMPLE_SIZE, load_muse, muse_sample
 
 LRCLIB_DIR = RAW / "lrclib"
 LYRIC_FIELDS = {"plainLyrics", "syncedLyrics", "lyricsfile"}
 REQUIRED_COLS = ["lastfm_url", "artist", "track"]
+DEFAULT_RANGE = (0, 1000)  # with no arguments: the first 1,000 MuSe rows, as muse_all_0-1000.jsonl
 
 
 def norm(name):
@@ -98,18 +99,21 @@ class LrclibClient:
 def parse_args():
     parser = argparse.ArgumentParser(description="Fetch LRCLIB lyrics for MuSe songs.")
     mode = parser.add_mutually_exclusive_group()
-    mode.add_argument("--sample", type=int, default=SAMPLE_SIZE, metavar="N")
+    mode.add_argument("--sample", type=int, metavar="N", help=f"random sample of N songs (seed {SAMPLE_SEED})")
     mode.add_argument("--all", action="store_true")
     parser.add_argument("--start", type=int, metavar="I")
     parser.add_argument("--end", type=int, metavar="J")
-    return parser.parse_args()
+    args = parser.parse_args()
+    if args.sample is None and not args.all and args.start is None and args.end is None:
+        args.start, args.end = DEFAULT_RANGE
+    return args
 
 
 def select_songs(args):
     """Return the songs to fetch and the cache file name for them."""
     muse = load_muse()
-    songs = muse if args.all else muse_sample(muse, args.sample)
-    name = "muse_all" if args.all else f"muse_sample{args.sample}"
+    songs = muse if args.sample is None else muse_sample(muse, args.sample)
+    name = "muse_all" if args.sample is None else f"muse_sample{args.sample}"
     if args.start is None and args.end is None:
         return songs, name
     start = args.start or 0

@@ -52,7 +52,7 @@ Scripts live in [scripts/](../scripts/) and run from the repo root. Shared paths
 - Primary key is `lastfm_url`, the only complete and unique MuSe column (`spotify_id` has 28,371 nulls and 974 duplicates).
 - Record: `{lastfm_url, candidates: [all fields except plainLyrics, syncedLyrics, lyricsfile], matches: [{id, plainLyrics}]}`. `matches` holds every candidate whose normalised artist and title match and that has lyrics. Error record: `{lastfm_url, error}`.
 - Bronze makes no choice between matches; silver does. Filtering to normalised matches avoids storing ~8 GB of full responses.
-- CLI: `--sample N` (default 1000) or `--all`, plus optional `--start I --end J`. The output file is named by run, e.g. `muse_all_0-30000.jsonl`.
+- CLI: `--sample N` or `--all`, plus optional `--start I --end J`. With no arguments it fetches the first 1,000 MuSe rows (`muse_all_0-1000.jsonl`). The output file is named by run, e.g. `muse_all_0-30000.jsonl`.
 
 **Silver (`data/interim/`)**: cleaned, one row per entity. Song files go in `lyrics/`, prompt files in `prompt/`.
 

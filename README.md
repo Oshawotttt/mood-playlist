@@ -23,12 +23,12 @@ curl -L https://dl.fbaipublicfiles.com/parlai/empatheticdialogues/empatheticdial
 **LRCLIB** ([API](https://lrclib.net), no key). Needs MuSe first. Searches LRCLIB for each MuSe song and appends to a file in `data/raw/lrclib/` named by the run: `muse_sample1000.jsonl`, `muse_all.jsonl`, and so on. About 1 song per second; re-runs skip cached songs and retry failed ones.
 
 ```sh
-python scripts/fetch_lrclib.py              # 1,000-song sample (seed 42)
-python scripts/fetch_lrclib.py --sample 200 # first 200 songs of the same sample
-python scripts/fetch_lrclib.py --all        # all 90,001 songs
+python scripts/fetch_lrclib.py               # first 1,000 MuSe rows -> muse_all_0-1000.jsonl
+python scripts/fetch_lrclib.py --sample 1000 # 1,000-song random sample (seed 42) -> muse_sample1000.jsonl
+python scripts/fetch_lrclib.py --all         # all 90,001 songs
 ```
 
-`--start I --end J` (row positions, end excluded). The range is added to the file name, e.g. `muse_all_0-30000.jsonl`:
+`--start I --end J` (row positions, end excluded; `--all` is implied when `--sample` is not given). The range is added to the file name, e.g. `muse_all_0-30000.jsonl`:
 
 ```sh
 python scripts/fetch_lrclib.py --all --start 0 --end 30000
