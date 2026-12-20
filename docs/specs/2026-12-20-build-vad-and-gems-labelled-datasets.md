@@ -119,10 +119,11 @@ def label_prompts(ed: pd.DataFrame, mapper: Mapper) -> pd.DataFrame
   - "the look up tables csv should be renamed to lookup_. then the outputs should be map_" (user). Doc delta.
   - Test fixtures are renamed too: `map_*_sample.*` becomes `lookup_*_sample.*` (user: "yes"). Doc delta.
 - **Acceptance criteria:**
-  - [ ] `python -m pytest tests` passes with no test logic changed (only paths and constant names).
-  - [ ] `git ls-files data/mapping` lists exactly `data/mapping/lookup_gems.csv` and `data/mapping/lookup_vad_overrides.csv`.
-  - [ ] `git grep -n "MAP_VAD\|MAP_GEMS\|map_vad_lexicon\|map_vad_overrides\|map_gems\.csv\|map_gems_sample"` returns nothing outside `docs/specs/`.
+  - [x] `python -m pytest tests` passes with no test logic changed (only paths and constant names).
+  - [x] `git ls-files data/mapping` lists exactly `data/mapping/lookup_gems.csv` and `data/mapping/lookup_vad_overrides.csv`.
+  - [x] `git grep -n "MAP_VAD\|MAP_GEMS\|map_vad_lexicon\|map_vad_overrides\|map_gems\.csv\|map_gems_sample"` returns nothing outside `docs/specs/`.
 - **Doc deltas:** README.md Mapping section and ARCHITECTURE.md Mapping layer: lookup tables are named `lookup_*` (`lookup_vad_lexicon.txt`, `lookup_vad_overrides.csv`, `lookup_gems.csv`); outputs are named `map_*`. README download step copies the lexicon to `data/mapping/lookup_vad_lexicon.txt`. `tests/fixtures/README.md` fixture names.
+  - Done in S1 because the `git grep` criterion covers `README.md` and `docs/ARCHITECTURE.md`: file names renamed there, and the README Mapping section and ARCHITECTURE Mapping layer intro state the `lookup_*` / `map_*` rule. No other design decisions.
 
 ### S2: Mapper classes (prefactor)
 
