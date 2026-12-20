@@ -117,12 +117,15 @@ Starting branch: `feat/scripts-silver-clean-first`
   - Lyrics rows not in cleaned MuSe keep raising `ValueError`, because S5 deletes the raw-MuSe fetch and every later bronze file is fetched on cleaned MuSe (user). `transient`.
   - `norm()` stays as is (user: out of scope). `transient`.
 - **Acceptance criteria:**
-  - [ ] Rows with `lang` other than `en` (including `unknown`) are not in the output (`tests/test_build_lyrics_with_muse_seeds.py`).
-  - [ ] A lyrics row whose `lastfm_url` is not in cleaned MuSe raises `ValueError` (existing test kept).
-  - [ ] `parse_args()` default for `--muse` is `MUSE_CLEAN_CSV` (same file).
-  - [ ] `main()` prints kept, dropped-without-lyrics and dropped-non-English counts (same file).
-  - [ ] Existing tests, updated to inputs with `lang`, pass: `python -m pytest -q`.
-- **Doc deltas:** README.md: `--muse` default is `data/interim/lyrics/muse_clean.csv`.
+  - [x] Rows with `lang` other than `en` (including `unknown`) are not in the output (`tests/test_build_lyrics_with_muse_seeds.py`).
+  - [x] A lyrics row whose `lastfm_url` is not in cleaned MuSe raises `ValueError` (existing test kept).
+  - [x] `parse_args()` default for `--muse` is `MUSE_CLEAN_CSV` (same file).
+  - [x] `main()` prints kept, dropped-without-lyrics and dropped-non-English counts (same file).
+  - [x] Existing tests, updated to inputs with `lang`, pass: `python -m pytest -q`.
+- **Doc deltas:**
+  - README.md: `--muse` default is `data/interim/lyrics/muse_clean.csv`.
+  - The not-in-MuSe check runs on every row with lyrics before the English filter, so a non-English song missing from cleaned MuSe still raises (a missing song means the bronze file was fetched on another MuSe). `transient`.
+  - "Dropped as not English" counts rows with lyrics whose `lang` is not `en` (including `unknown`). `transient`.
 
 ### S4 — Clean ED situations
 
