@@ -8,6 +8,9 @@ RAW = ROOT / "data" / "raw"
 INTERIM = ROOT / "data" / "interim"
 LYRICS_DIR = INTERIM / "lyrics"
 PROMPT_DIR = INTERIM / "prompt"
+MAPPING = ROOT / "data" / "mapping"
+MAP_VAD_LEXICON = MAPPING / "map_vad_lexicon.txt"
+MAP_VAD_OVERRIDES = MAPPING / "map_vad_overrides.csv"
 
 SAMPLE_SIZE = 1000
 SAMPLE_SEED = 42
