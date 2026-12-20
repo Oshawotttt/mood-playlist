@@ -180,8 +180,8 @@ Starting branch: `feat/scripts-silver-clean-first`
   - `data/interim/lyrics/muse_clean.csv` and `data/interim/prompt/ed_clean.csv` are not deleted: S1 and S4 write them in their real-data checks. `transient`.
   - Every other file in `data/` stays. `transient`.
 - **Acceptance criteria:**
-  - [ ] The four files above do not exist (`ls`).
-  - [ ] `data/raw/muse/muse_v3.csv`, `data/raw/empatheticdialogues/*.csv`, `data/interim/lyrics/muse_clean.csv` and `data/interim/prompt/ed_clean.csv` exist (`ls`).
+  - [x] The four files above do not exist (`ls`).
+  - [x] `data/raw/muse/muse_v3.csv`, `data/raw/empatheticdialogues/*.csv`, `data/interim/lyrics/muse_clean.csv` and `data/interim/prompt/ed_clean.csv` exist (`ls`).
 - **Doc deltas:** docs/ARCHITECTURE.md, Status: delete "The full-catalogue LRCLIB fetch has started (`muse_all_0-1000.jsonl` so far)."
 
 ## Human checks
