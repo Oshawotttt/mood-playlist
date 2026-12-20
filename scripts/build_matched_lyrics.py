@@ -6,9 +6,12 @@ from collections import Counter
 from pathlib import Path
 
 import pandas as pd
+from langdetect import DetectorFactory, LangDetectException, detect
 
 from common import LYRICS_DIR
 from fetch_lrclib import LRCLIB_DIR
+
+DetectorFactory.seed = 0  # langdetect is random without a fixed seed
 
 
 def lyric_matches(record):
@@ -26,6 +29,13 @@ def best_match(record):
         return None
     votes = Counter(word_key(m["plainLyrics"]) for m in matches)
     return max(matches, key=lambda m: votes[word_key(m["plainLyrics"])])
+
+
+def detect_lang(text):
+    try:
+        return detect(text)
+    except LangDetectException:
+        return "unknown"
 
 
 def load_records(input_glob):
@@ -78,6 +88,7 @@ def main():
     errors = [r for r in records.values() if "error" in r]
     rows = pd.DataFrame([to_row(r) for r in records.values() if "error" not in r])
     rows["lrclib_id"] = rows["lrclib_id"].astype("Int64")
+    rows["lang"] = rows["lyrics"].where(rows["has_lyrics"]).dropna().map(detect_lang)
 
     out = args.output or default_output(args.input)
     out.parent.mkdir(parents=True, exist_ok=True)

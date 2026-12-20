@@ -47,7 +47,7 @@ Scripts live in [scripts/](../scripts/) and run from the repo root. Shared paths
 
 **Bronze (`data/raw/`)**: raw downloads and API responses. MuSe and EmpatheticDialogues are plain downloads (see the README).
 
-[fetch_lrclib.py](../scripts/fetch_lrclib.py) fetches LRCLIB lyrics for MuSe songs:
+[fetch_lrclib.py](../scripts/fetch_lrclib.py) fetches LRCLIB lyrics for cleaned MuSe songs (`data/interim/lyrics/muse_clean.csv`, so `--start`/`--end` count cleaned row positions):
 
 - `LrclibClient(cache, user_agent, delay, retries)`. `fetch_one(artist, track)` makes one `/api/search` call. `fetch_all(df)` needs columns `lastfm_url`, `artist`, `track`. It resumes from the cache file and retries error records.
 - Primary key is `lastfm_url`, the only complete and unique MuSe column (`spotify_id` has 28,371 nulls and 974 duplicates).
@@ -57,9 +57,12 @@ Scripts live in [scripts/](../scripts/) and run from the repo root. Shared paths
 
 **Silver (`data/interim/`)**: cleaned, one row per entity. Song files go in `lyrics/`, prompt files in `prompt/`.
 
-- [build_matched_lyrics.py](../scripts/build_matched_lyrics.py) picks one lyrics text per song: the match whose word content most uploads agree on, with ties going to LRCLIB's search order. Writes `lyrics/matched_lyrics_<run>.csv`, named after the input (`muse_all_*.jsonl` gives `matched_lyrics_all.csv`), with `lastfm_url, artist_name, track_name, album_name, has_lyrics, n_matches, n_agree, lrclib_id, lyrics`.
-- [build_lyrics_with_muse_seeds.py](../scripts/build_lyrics_with_muse_seeds.py) keeps songs with lyrics and adds MuSe's artist, track and seeds. Writes `lyrics/lyrics_with_muse_seeds.csv` (`lastfm_url, muse_artist, muse_track, lrclib_artist, lrclib_track, lrclib_album, lrclib_id, n_matches, n_agree, lyrics, seeds`).
-- [build_ed_situations.py](../scripts/build_ed_situations.py) keeps the first utterance of each EmpatheticDialogues conversation. Writes `prompt/ed_situations.csv` (`split, conv_id, emotion, situation, first_utterance`).
+Scripts named `clean_*` clean one raw source; `build_*` pick from or join cleaned files.
+
+- [clean_muse.py](../scripts/clean_muse.py) keeps one MuSe row per `spotify_id` (rules in ADR 0001). Writes `lyrics/muse_clean.csv` with the raw MuSe columns and row order; `lastfm_url` and non-null `spotify_id` are unique. It must run before `fetch_lrclib.py`, which reads this file.
+- [build_matched_lyrics.py](../scripts/build_matched_lyrics.py) picks one lyrics text per song: the match whose word content most uploads agree on, with ties going to LRCLIB's search order. Adds `lang`, the `langdetect` code (seed 0). Writes `lyrics/matched_lyrics_<run>.csv`, named after the input (`muse_all_*.jsonl` gives `matched_lyrics_all.csv`), with `lastfm_url, artist_name, track_name, album_name, has_lyrics, n_matches, n_agree, lrclib_id, lyrics, lang`. `lang` is `unknown` when langdetect raises and empty when `has_lyrics` is False.
+- [build_lyrics_with_muse_seeds.py](../scripts/build_lyrics_with_muse_seeds.py) keeps songs with English lyrics (`lang == "en"`; `unknown` is dropped) and adds cleaned MuSe's artist, track and seeds. A lyrics row whose `lastfm_url` is not in cleaned MuSe raises `ValueError`. Writes `lyrics/lyrics_with_muse_seeds.csv` (`lastfm_url, muse_artist, muse_track, lrclib_artist, lrclib_track, lrclib_album, lrclib_id, n_matches, n_agree, lyrics, seeds`).
+- [clean_ed.py](../scripts/clean_ed.py) keeps the first utterance of each EmpatheticDialogues conversation and cleans the situations (rules and order in ADR 0002). Writes `prompt/ed_clean.csv` (`split, conv_id, emotion, situation, first_utterance`): no situation without a letter, none repeated, none in more than one split. ED length outliers, case and typos are kept as is.
 
 **Mapping (`data/mapping/`)**: lookup tables are named `lookup_*` (`lookup_vad_lexicon.txt`, `lookup_vad_overrides.csv`, `lookup_gems.csv`); outputs are named `map_*`. `lookup_vad_overrides.csv` and `lookup_gems.csv` are committed (`.gitignore` ignores the rest of `data/`, including the lexicon).
 
@@ -81,9 +84,6 @@ Scripts live in [scripts/](../scripts/) and run from the repo root. Shared paths
 - EDA on a 1,000-song sample: 59% of songs have LRCLIB lyrics and 54% have English lyrics (~49k songs if it holds). A hand check of 50 matches found all 50 correct. Coverage is skewed: ~87% for pop/rock, 44% for electronic, 4% for ambient.
 - 55% of lyrics exceed the encoder's input length, hence stanza pooling.
 - The mood space is fixed as the 8 GEMS dimensions, and all 276 seeds and 32 emotions have hand-picked weights in `lookup_gems.csv`. Whether each mood has enough songs and situations is still to be checked.
-- The full-catalogue LRCLIB fetch has started (`muse_all_0-1000.jsonl` so far).
-- MuSe needs de-duplicating: 1,863 rows are the same song under slightly different titles.
-- ED needs cleaning: 21 empty situations, 78 repeated situations with conflicting labels, 4 situations in both train and test.
 
 ## Milestones
 
