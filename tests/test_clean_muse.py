@@ -1,7 +1,8 @@
 import pandas as pd
+import pytest
 
 import clean_muse
-from common import load_muse
+from common import MUSE_CSV, load_muse
 
 COLUMNS = ["lastfm_url", "track", "artist", "seeds", "number_of_emotion_tags", "valence_tags", "arousal_tags",
            "dominance_tags", "mbid", "spotify_id", "genre"]
@@ -67,3 +68,11 @@ def test_main_writes_output_readable_by_load_muse(tmp_path, monkeypatch):
     assert out.columns.tolist() == COLUMNS
     assert out["lastfm_url"].tolist() == ["u2", "u3"]
     assert out["seeds"].tolist() == [["optimistic", "driving"], ["calm"]]
+
+
+@pytest.mark.skipif(not MUSE_CSV.exists(), reason="raw MuSe not downloaded")
+def test_real_muse_has_one_row_per_spotify_id():
+    out = clean_muse.dedupe_muse(load_muse(MUSE_CSV))
+    assert len(out) == 90_001 - 974
+    assert not out["spotify_id"].dropna().duplicated().any()
+    assert not out["lastfm_url"].duplicated().any()
