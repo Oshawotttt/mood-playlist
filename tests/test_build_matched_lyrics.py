@@ -82,8 +82,18 @@ def test_to_row():
     assert row["lastfm_url"] == SINGLE["lastfm_url"]
     assert (row["has_lyrics"], row["n_matches"], row["n_agree"], row["lrclib_id"]) == (True, 1, 1, SINGLE["matches"][0]["id"])
     assert row["lyrics"] == SINGLE["matches"][0]["plainLyrics"].strip()
-    assert bml.to_row(NO_MATCH) == {"lastfm_url": NO_MATCH["lastfm_url"], "has_lyrics": False,
-                                    "n_matches": 0, "n_agree": 0, "lrclib_id": None, "lyrics": None}
+    picked = next(c for c in SINGLE["candidates"] if c["id"] == row["lrclib_id"])
+    assert (row["artist_name"], row["track_name"], row["album_name"]) == (
+        picked["artistName"], picked["trackName"], picked["albumName"])
+    assert bml.to_row(NO_MATCH) == {"lastfm_url": NO_MATCH["lastfm_url"], "artist_name": None, "track_name": None,
+                                    "album_name": None, "has_lyrics": False, "n_matches": 0, "n_agree": 0,
+                                    "lrclib_id": None, "lyrics": None}
+
+
+def test_names_come_from_the_picked_upload_not_the_first():
+    row = bml.to_row(VOTE)
+    assert (row["lrclib_id"], row["artist_name"], row["track_name"], row["album_name"]) == (
+        31738, "Eminem", "'Till I Collapse", "Rap Hay")
 
 
 def test_load_records_reads_glob_and_later_file_wins(dirs):
@@ -110,14 +120,15 @@ def test_main_writes_csv_and_skips_errors(dirs, monkeypatch):
     bml.main()
 
     out = pd.read_csv(interim / "matched_lyrics.csv", dtype={"lrclib_id": "Int64"})
-    assert out.columns.tolist() == ["lastfm_url", "has_lyrics", "n_matches", "n_agree", "lrclib_id", "lyrics"]
+    assert out.columns.tolist() == ["lastfm_url", "artist_name", "track_name", "album_name", "has_lyrics", "n_matches",
+                                   "n_agree", "lrclib_id", "lyrics"]
     assert out["lastfm_url"].tolist() == [r["lastfm_url"] for r in (VOTE, SINGLE, NO_HIT, NO_MATCH)]
     assert out["has_lyrics"].tolist() == [True, True, False, False]
     assert out["n_matches"].tolist() == [20, 1, 0, 0]
     assert out["n_agree"].tolist() == [19, 1, 0, 0]
     assert out.loc[0, "lrclib_id"] == 31738
     assert out.loc[1, "lyrics"] == SINGLE["matches"][0]["plainLyrics"].strip()
-    assert out.loc[2:, "lrclib_id"].isna().all() and out.loc[2:, "lyrics"].isna().all()
+    assert out.loc[2:, ["artist_name", "track_name", "album_name", "lrclib_id", "lyrics"]].isna().all().all()
 
 
 @pytest.mark.skipif(not REAL_BRONZE.exists(), reason="real bronze file not fetched")
@@ -131,3 +142,4 @@ def test_real_bronze_file_builds_consistent_rows():
     assert (rows["has_lyrics"] == (rows["n_agree"] > 0)).all()
     assert (rows["n_agree"] <= rows["n_matches"]).all()
     assert rows.loc[rows["has_lyrics"], "lyrics"].str.strip().ne("").all()
+    assert (rows["has_lyrics"] == rows["track_name"].notna()).all()
