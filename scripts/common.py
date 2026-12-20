@@ -1,4 +1,5 @@
 import ast
+from abc import ABC, abstractmethod
 from pathlib import Path
 
 import pandas as pd
@@ -29,3 +30,10 @@ def load_muse(path=MUSE_CSV):
 def muse_sample(muse, n=SAMPLE_SIZE):
     return muse.sample(n, random_state=SAMPLE_SEED)
 
+
+class Mapper(ABC):
+    name: str
+    cols: list[str]
+
+    @abstractmethod
+    def to_vector(self, term: str) -> tuple[float, ...] | None: ...

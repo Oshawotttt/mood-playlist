@@ -1,9 +1,8 @@
 import csv
-from collections.abc import Callable
 
 import pandas as pd
 
-from common import LOOKUP_VAD_LEXICON, LOOKUP_VAD_OVERRIDES
+from common import LOOKUP_VAD_LEXICON, LOOKUP_VAD_OVERRIDES, Mapper
 
 VAD_COLS = ["valence", "arousal", "dominance"]
 
@@ -21,18 +20,21 @@ def load_overrides(path=LOOKUP_VAD_OVERRIDES) -> dict[str, str]:
     return dict(zip(table["term"], table["lexicon_term"]))
 
 
-def make_vad_mapper(lexicon, overrides=None) -> Callable[[str], Vad | None]:
-    overrides = overrides or {}
-    missing = sorted(t for t in overrides.values() if t not in lexicon)
-    if missing:
-        raise ValueError(f"override targets not in lexicon: {missing}")
+class VadMapper(Mapper):
+    name = "vad"
+    cols = VAD_COLS
 
-    def to_vad(term: str) -> Vad | None:
+    def __init__(self, lexicon: dict[str, Vad], overrides: dict[str, str] | None = None):
+        self.lexicon = lexicon
+        self.overrides = overrides or {}
+        missing = sorted(t for t in self.overrides.values() if t not in lexicon)
+        if missing:
+            raise ValueError(f"override targets not in lexicon: {missing}")
+
+    def to_vector(self, term: str) -> Vad | None:
         for key in (term, term.replace("-", " ")):
-            if key in lexicon:
-                return lexicon[key]
-        if term in overrides:
-            return lexicon[overrides[term]]
+            if key in self.lexicon:
+                return self.lexicon[key]
+        if term in self.overrides:
+            return self.lexicon[self.overrides[term]]
         return None
-
-    return to_vad
