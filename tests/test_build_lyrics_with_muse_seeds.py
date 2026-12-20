@@ -3,7 +3,7 @@ import ast
 import pandas as pd
 import pytest
 
-import build_labelled_lyrics as bll
+import build_lyrics_with_muse_seeds as bll
 
 URL_A, URL_B, URL_C = (f"https://www.last.fm/music/x/_/{t}" for t in "abc")
 
@@ -52,12 +52,14 @@ def test_combine_raises_on_duplicate_muse_url():
         bll.combine(MATCHED, pd.concat([MUSE, MUSE.iloc[[0]]]))
 
 
-def test_main_writes_csv(tmp_path, monkeypatch):
-    MATCHED.to_csv(tmp_path / "matched_lyrics.csv", index=False)
-    monkeypatch.setattr(bll, "INTERIM", tmp_path)
-    monkeypatch.setattr(bll, "load_muse", lambda: MUSE)
+def test_main_reads_and_writes_given_paths(tmp_path, monkeypatch):
+    lrclib, muse_csv, output = tmp_path / "lrclib.csv", tmp_path / "muse.csv", tmp_path / "out" / "lyrics_with_muse_seeds.csv"
+    MATCHED.to_csv(lrclib, index=False)
+    MUSE.to_csv(muse_csv, index=False)
+    monkeypatch.setattr("sys.argv", ["build_lyrics_with_muse_seeds.py", "--lrclib", str(lrclib), "--muse", str(muse_csv),
+                                     "--output", str(output)])
     bll.main()
-    out = pd.read_csv(tmp_path / "labelled_lyrics.csv", converters={"seeds": ast.literal_eval})
+    out = pd.read_csv(output, converters={"seeds": ast.literal_eval})
     assert out.columns.tolist() == bll.COLUMNS
     assert out["lastfm_url"].tolist() == [URL_A]
     assert out.loc[0, "seeds"] == ["aggressive"]

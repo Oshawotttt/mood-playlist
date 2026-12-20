@@ -11,8 +11,11 @@ SAMPLE_SIZE = 1000
 SAMPLE_SEED = 42
 
 
-def load_muse():
-    muse = pd.read_csv(RAW / "muse" / "muse_v3.csv")
+MUSE_CSV = RAW / "muse" / "muse_v3.csv"
+
+
+def load_muse(path=MUSE_CSV):
+    muse = pd.read_csv(path)
     muse["seeds"] = muse["seeds"].apply(ast.literal_eval)
     return muse
 

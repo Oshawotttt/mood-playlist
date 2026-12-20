@@ -2,6 +2,7 @@ import argparse
 import json
 import re
 from collections import Counter
+from pathlib import Path
 
 import pandas as pd
 
@@ -56,18 +57,29 @@ def to_row(record):
             "lyrics": match["plainLyrics"].strip() if match else None}
 
 
-def main():
+def default_output(input_glob):
+    """muse_all_0-1000.jsonl -> matched_lyrics_all_0-1000.csv; wildcards are dropped, so muse_all_*.jsonl -> matched_lyrics_all.csv."""
+    run = Path(input_glob).stem.removeprefix("muse_")
+    run = re.sub(r"[*?]", "", run).strip("_-")
+    return INTERIM / f"matched_lyrics_{run}.csv"
+
+
+def parse_args():
     parser = argparse.ArgumentParser(description="Pick one LRCLIB lyrics text per MuSe song.")
     parser.add_argument("--input", default="muse_all_*.jsonl", help="file name or glob of bronze files under data/raw/lrclib")
-    args = parser.parse_args()
+    parser.add_argument("--output", type=Path, help="default: named after --input, e.g. matched_lyrics_all.csv")
+    return parser.parse_args()
 
+
+def main():
+    args = parse_args()
     records = load_records(args.input)
     errors = [r for r in records.values() if "error" in r]
     rows = pd.DataFrame([to_row(r) for r in records.values() if "error" not in r])
     rows["lrclib_id"] = rows["lrclib_id"].astype("Int64")
 
-    INTERIM.mkdir(parents=True, exist_ok=True)
-    out = INTERIM / "matched_lyrics.csv"
+    out = args.output or default_output(args.input)
+    out.parent.mkdir(parents=True, exist_ok=True)
     rows.to_csv(out, index=False)
     print(f"{rows['has_lyrics'].sum():,}/{len(rows):,} songs have lyrics, "
           f"{len(errors):,} skipped as fetch errors -> {out}")
