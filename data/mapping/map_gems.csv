@@ -1,0 +1,33 @@
+term,wonder,tenderness,nostalgia,peacefulness,power,joyful_activation,tension,sadness,reason
+afraid,0,0,0,0,0,0,1,0,Fear is the core of GEMS tension.
+angry,0,0,0,0,0.3,0,0.7,0,GEMS has no anger. Mostly tension; some power for the forceful energy.
+annoyed,0,0,0,0,0,0,1,0,Low-level irritation: unease with no forceful energy.
+anticipating,0,0,0,0,0,0.6,0.4,0,Eager excitement with unresolved suspense.
+anxious,0,0,0,0,0,0,1,0,Worry and nervousness are GEMS tension.
+apprehensive,0,0,0,0,0,0,1,0,Uneasy expectation is tension.
+ashamed,0,0,0,0,0,0,0.4,0.6,GEMS has no shame. Mostly low and withdrawn (sadness) with some inner unease (tension).
+caring,0,1,0,0,0,0,0,0,Warmth and affection toward others is GEMS tenderness.
+confident,0,0,0,0,1,0,0,0,Feeling strong and capable is GEMS power.
+content,0,0,0,1,0,0,0,0,Satisfied calm is GEMS peacefulness.
+devastated,0,0,0,0,0,0,0,1,Intense grief is sadness.
+disappointed,0,0,0,0,0,0,0,1,Let-down feeling is sadness.
+disgusted,0,0,0,0,0,0,0,0,Dropped: revulsion has no GEMS counterpart and neither tension nor power describes it. All-zero row means skip.
+embarrassed,0,0,0,0,0,0,0.6,0.4,GEMS has no embarrassment. Awkward discomfort (tension) with some deflation (sadness). More arousal than ashamed.
+excited,0,0,0,0,0,1,0,0,High-energy positive feeling is GEMS joyful activation.
+faithful,0,0.6,0,0.4,0,0,0,0,Loyalty and faith: devotion (tenderness) with steady calm (peacefulness). Transcendence was dropped.
+furious,0,0,0,0,0.4,0,0.6,0,Stronger than angry: more power for the higher intensity.
+grateful,0,0.7,0,0.3,0,0,0,0,Warm thankfulness (tenderness) with settled ease (peacefulness).
+guilty,0,0,0,0,0,0,0.4,0.6,GEMS has no guilt. Regret (sadness) with inner unease (tension).
+hopeful,0,0,0,0.4,0,0.6,0,0,Positive looking-forward (joyful activation) with calm reassurance (peacefulness).
+impressed,1,0,0,0,0,0,0,0,Admiration and amazement are GEMS wonder.
+jealous,0,0,0,0,0,0,0.5,0.5,GEMS has no jealousy. Agitated resentment (tension) and sense of loss (sadness) in equal parts.
+joyful,0,0,0,0,0,1,0,0,Joy is GEMS joyful activation.
+lonely,0,0,0.3,0,0,0,0,0.7,Mostly sadness; some longing for absent people (nostalgia).
+nostalgic,0,0,1,0,0,0,0,0,Direct match to GEMS nostalgia.
+prepared,0,0,0,0,1,0,0,0,Ready and in control is GEMS power.
+proud,0,0,0,0,0.7,0.3,0,0,Feeling accomplished and strong (power) with elation (joyful activation).
+sad,0,0,0,0,0,0,0,1,Direct match to GEMS sadness.
+sentimental,0,0.4,0.6,0,0,0,0,0,Fond memories (nostalgia) with affection (tenderness).
+surprised,0.6,0,0,0,0,0,0.4,0,ED surprises are both good and bad: amazement (wonder) with being startled (tension).
+terrified,0,0,0,0,0,0,1,0,Extreme fear is tension.
+trusting,0,0.6,0,0.4,0,0,0,0,Closeness to others (tenderness) with security (peacefulness).

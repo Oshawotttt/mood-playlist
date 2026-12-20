@@ -10,6 +10,41 @@ SAMPLE = FIXTURES / "map_gems_sample.csv"
 
 GLIMMERY = (0.5, 0.0, 0.0, 0.3, 0.0, 0.0, 0.2, 0.0)
 
+ED_EMOTIONS = {
+    "afraid": (0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0),
+    "angry": (0.0, 0.0, 0.0, 0.0, 0.3, 0.0, 0.7, 0.0),
+    "annoyed": (0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0),
+    "anticipating": (0.0, 0.0, 0.0, 0.0, 0.0, 0.6, 0.4, 0.0),
+    "anxious": (0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0),
+    "apprehensive": (0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0),
+    "ashamed": (0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.4, 0.6),
+    "caring": (0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0),
+    "confident": (0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0),
+    "content": (0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0),
+    "devastated": (0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0),
+    "disappointed": (0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0),
+    "disgusted": (0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0),
+    "embarrassed": (0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.6, 0.4),
+    "excited": (0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0),
+    "faithful": (0.0, 0.6, 0.0, 0.4, 0.0, 0.0, 0.0, 0.0),
+    "furious": (0.0, 0.0, 0.0, 0.0, 0.4, 0.0, 0.6, 0.0),
+    "grateful": (0.0, 0.7, 0.0, 0.3, 0.0, 0.0, 0.0, 0.0),
+    "guilty": (0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.4, 0.6),
+    "hopeful": (0.0, 0.0, 0.0, 0.4, 0.0, 0.6, 0.0, 0.0),
+    "impressed": (1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0),
+    "jealous": (0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.5, 0.5),
+    "joyful": (0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0),
+    "lonely": (0.0, 0.0, 0.3, 0.0, 0.0, 0.0, 0.0, 0.7),
+    "nostalgic": (0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0),
+    "prepared": (0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0),
+    "proud": (0.0, 0.0, 0.0, 0.0, 0.7, 0.3, 0.0, 0.0),
+    "sad": (0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0),
+    "sentimental": (0.0, 0.4, 0.6, 0.0, 0.0, 0.0, 0.0, 0.0),
+    "surprised": (0.6, 0.0, 0.0, 0.0, 0.0, 0.0, 0.4, 0.0),
+    "terrified": (0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0),
+    "trusting": (0.0, 0.6, 0.0, 0.4, 0.0, 0.0, 0.0, 0.0),
+}
+
 
 @pytest.fixture
 def to_gems():
@@ -40,3 +75,20 @@ def test_series_map_and_apply(to_gems):
 
     assert ed["emotion"].map(to_gems).tolist() == [GLIMMERY, None, None]
     assert muse["seeds"].apply(lambda seeds: [to_gems(s) for s in seeds]).tolist() == [[GLIMMERY, None], [GLIMMERY]]
+
+
+def test_real_table_valid():
+    table = pd.read_csv(map_gems.MAP_GEMS, keep_default_na=False)
+    assert set(map_gems.GEMS_COLS) <= set(table.columns)
+    assert table["term"].is_unique
+    weights = table[map_gems.GEMS_COLS]
+    assert ((weights >= 0) & (weights <= 1)).all().all()
+    sums = weights.sum(axis=1)
+    assert ((sums.abs() < 1e-6) | ((sums - 1).abs() < 1e-6)).all()
+
+
+def test_real_table_has_ed_emotions():
+    table = map_gems.load_gems_table(map_gems.MAP_GEMS)
+    for term, gems in ED_EMOTIONS.items():
+        assert table[term] == gems, term
+    assert map_gems.make_gems_mapper(table)("disgusted") is None
