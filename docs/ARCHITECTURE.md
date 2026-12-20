@@ -54,10 +54,11 @@ Scripts live in [scripts/](../scripts/) and run from the repo root. Shared paths
 - Bronze makes no choice between matches; silver does. Filtering to normalised matches avoids storing ~8 GB of full responses.
 - CLI: `--sample N` (default 1000) or `--all`, plus optional `--start I --end J`. The output file is named by run, e.g. `muse_all_0-30000.jsonl`.
 
-**Silver (`data/interim/`)**: cleaned, one row per entity.
+**Silver (`data/interim/`)**: cleaned, one row per entity. Song files go in `lyrics/`, prompt files in `prompt/`.
 
-- [build_matched_lyrics.py](../scripts/build_matched_lyrics.py) picks one lyrics text per song: the match whose word content most uploads agree on, with ties going to LRCLIB's search order. Writes `matched_lyrics.parquet` (`lastfm_url, has_lyrics, n_matches, lrclib_id, lyrics`).
-- [build_ed_situations.py](../scripts/build_ed_situations.py) keeps the first utterance of each EmpatheticDialogues conversation. Writes `ed_situations.csv` (`split, conv_id, emotion, situation, first_utterance`).
+- [build_matched_lyrics.py](../scripts/build_matched_lyrics.py) picks one lyrics text per song: the match whose word content most uploads agree on, with ties going to LRCLIB's search order. Writes `lyrics/matched_lyrics_<run>.csv`, named after the input (`muse_all_*.jsonl` gives `matched_lyrics_all.csv`), with `lastfm_url, artist_name, track_name, album_name, has_lyrics, n_matches, n_agree, lrclib_id, lyrics`.
+- [build_lyrics_with_muse_seeds.py](../scripts/build_lyrics_with_muse_seeds.py) keeps songs with lyrics and adds MuSe's artist, track and seeds. Writes `lyrics/lyrics_with_muse_seeds.csv` (`lastfm_url, muse_artist, muse_track, lrclib_artist, lrclib_track, lrclib_album, lrclib_id, n_matches, n_agree, lyrics, seeds`).
+- [build_ed_situations.py](../scripts/build_ed_situations.py) keeps the first utterance of each EmpatheticDialogues conversation. Writes `prompt/ed_situations.csv` (`split, conv_id, emotion, situation, first_utterance`).
 
 ## Status and findings so far
 
