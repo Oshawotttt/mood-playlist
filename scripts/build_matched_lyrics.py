@@ -1,4 +1,5 @@
 import argparse
+import glob
 import json
 import re
 from collections import Counter
@@ -29,12 +30,12 @@ def best_match(record):
 
 def load_records(input_glob):
     records = {}
-    for path in sorted(LRCLIB_DIR.glob(input_glob)):
+    for path in map(Path, sorted(glob.glob(str(input_glob)))):
         with path.open(encoding="utf-8") as f:
             for record in map(json.loads, f):
                 records[record["lastfm_url"]] = record
     if not records:
-        raise FileNotFoundError(f"no records in {LRCLIB_DIR / input_glob}")
+        raise FileNotFoundError(f"no records in {input_glob}")
     return records
 
 
@@ -58,7 +59,6 @@ def to_row(record):
 
 
 def default_output(input_glob):
-    """muse_all_0-1000.jsonl -> matched_lyrics_all_0-1000.csv; wildcards are dropped, so muse_all_*.jsonl -> matched_lyrics_all.csv."""
     run = Path(input_glob).stem.removeprefix("muse_")
     run = re.sub(r"[*?]", "", run).strip("_-")
     return LYRICS_DIR / f"matched_lyrics_{run}.csv"
@@ -66,7 +66,8 @@ def default_output(input_glob):
 
 def parse_args():
     parser = argparse.ArgumentParser(description="Pick one LRCLIB lyrics text per MuSe song.")
-    parser.add_argument("--input", default="muse_all_*.jsonl", help="file name or glob of bronze files under data/raw/lrclib")
+    parser.add_argument("--input", default=str(LRCLIB_DIR / "muse_all_*.jsonl"),
+                        help="path or glob of bronze files; quote globs so the shell does not expand them")
     parser.add_argument("--output", type=Path, help="default: named after --input, e.g. matched_lyrics_all.csv")
     return parser.parse_args()
 

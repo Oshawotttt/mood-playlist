@@ -101,14 +101,14 @@ def test_load_records_reads_glob_and_later_file_wins(dirs):
     write_jsonl(raw / "muse_all_0-2.jsonl", [{**ERROR, "lastfm_url": SINGLE["lastfm_url"]}, VOTE])
     write_jsonl(raw / "muse_all_2-3.jsonl", [SINGLE])
     write_jsonl(raw / "other.jsonl", [NO_HIT])
-    records = bml.load_records("muse_all_*.jsonl")
+    records = bml.load_records(raw / "muse_all_*.jsonl")
     assert set(records) == {VOTE["lastfm_url"], SINGLE["lastfm_url"]}
     assert records[SINGLE["lastfm_url"]] == SINGLE
 
 
 def test_load_records_raises_when_nothing_matches(dirs):
     with pytest.raises(FileNotFoundError):
-        bml.load_records("nope.jsonl")
+        bml.load_records(dirs[0] / "nope.jsonl")
 
 
 def test_main_writes_csv_and_skips_errors(dirs, monkeypatch):
@@ -116,7 +116,7 @@ def test_main_writes_csv_and_skips_errors(dirs, monkeypatch):
     shutil.copy(FIXTURE, raw / "muse_all_0-4.jsonl")
     with (raw / "muse_all_0-4.jsonl").open("a", encoding="utf-8") as f:
         f.write(json.dumps(ERROR) + "\n")
-    monkeypatch.setattr("sys.argv", ["build_matched_lyrics.py", "--input", "muse_all_0-4.jsonl"])
+    monkeypatch.setattr("sys.argv", ["build_matched_lyrics.py", "--input", str(raw / "muse_all_0-4.jsonl")])
     bml.main()
 
     out = pd.read_csv(interim / "matched_lyrics_all_0-4.csv", dtype={"lrclib_id": "Int64"})
@@ -133,7 +133,7 @@ def test_main_writes_csv_and_skips_errors(dirs, monkeypatch):
 
 @pytest.mark.skipif(not REAL_BRONZE.exists(), reason="real bronze file not fetched")
 def test_real_bronze_file_builds_consistent_rows():
-    records = bml.load_records(REAL_BRONZE.name)
+    records = bml.load_records(REAL_BRONZE)
     rows = pd.DataFrame([bml.to_row(r) for r in records.values() if "error" not in r])
     assert len(rows) == len(records) - sum("error" in r for r in records.values())
     assert rows["lastfm_url"].is_unique
@@ -149,13 +149,15 @@ def test_main_writes_to_given_output(dirs, monkeypatch, tmp_path):
     raw, _ = dirs
     shutil.copy(FIXTURE, raw / "muse_all_0-4.jsonl")
     output = tmp_path / "elsewhere" / "picked.csv"
-    monkeypatch.setattr("sys.argv", ["build_matched_lyrics.py", "--input", "muse_all_0-4.jsonl", "--output", str(output)])
+    monkeypatch.setattr("sys.argv", ["build_matched_lyrics.py", "--input", str(raw / "muse_all_0-4.jsonl"),
+                                     "--output", str(output)])
     bml.main()
     assert pd.read_csv(output)["lastfm_url"].tolist() == [r["lastfm_url"] for r in (VOTE, SINGLE, NO_HIT, NO_MATCH)]
 
 
 @pytest.mark.parametrize("input_glob, name", [
     ("muse_all_*.jsonl", "matched_lyrics_all.csv"),
+    ("data/raw/lrclib/muse_all_*.jsonl", "matched_lyrics_all.csv"),
     ("muse_all_0-1000.jsonl", "matched_lyrics_all_0-1000.csv"),
     ("muse_sample1000.jsonl", "matched_lyrics_sample1000.csv"),
 ])
