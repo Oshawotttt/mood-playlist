@@ -67,6 +67,7 @@ def test_best_match_picks_majority_text_over_first_result():
 def test_best_match_tie_goes_to_search_order():
     rec = with_texts(VOTE, "first version", "second version")
     assert bml.best_match(rec)["id"] == VOTE["matches"][0]["id"]
+    assert bml.to_row(rec)["n_agree"] == 1
 
 
 def test_best_match_skips_blank_and_returns_none_without_lyrics():
@@ -79,10 +80,10 @@ def test_best_match_skips_blank_and_returns_none_without_lyrics():
 def test_to_row():
     row = bml.to_row(SINGLE)
     assert row["lastfm_url"] == SINGLE["lastfm_url"]
-    assert (row["has_lyrics"], row["n_matches"], row["lrclib_id"]) == (True, 1, SINGLE["matches"][0]["id"])
+    assert (row["has_lyrics"], row["n_matches"], row["n_agree"], row["lrclib_id"]) == (True, 1, 1, SINGLE["matches"][0]["id"])
     assert row["lyrics"] == SINGLE["matches"][0]["plainLyrics"].strip()
     assert bml.to_row(NO_MATCH) == {"lastfm_url": NO_MATCH["lastfm_url"], "has_lyrics": False,
-                                    "n_matches": 0, "lrclib_id": None, "lyrics": None}
+                                    "n_matches": 0, "n_agree": 0, "lrclib_id": None, "lyrics": None}
 
 
 def test_load_records_reads_glob_and_later_file_wins(dirs):
@@ -109,10 +110,11 @@ def test_main_writes_csv_and_skips_errors(dirs, monkeypatch):
     bml.main()
 
     out = pd.read_csv(interim / "matched_lyrics.csv", dtype={"lrclib_id": "Int64"})
-    assert out.columns.tolist() == ["lastfm_url", "has_lyrics", "n_matches", "lrclib_id", "lyrics"]
+    assert out.columns.tolist() == ["lastfm_url", "has_lyrics", "n_matches", "n_agree", "lrclib_id", "lyrics"]
     assert out["lastfm_url"].tolist() == [r["lastfm_url"] for r in (VOTE, SINGLE, NO_HIT, NO_MATCH)]
     assert out["has_lyrics"].tolist() == [True, True, False, False]
-    assert out["n_matches"].tolist() == [len(VOTE["matches"]), 1, 0, 0]
+    assert out["n_matches"].tolist() == [20, 1, 0, 0]
+    assert out["n_agree"].tolist() == [19, 1, 0, 0]
     assert out.loc[0, "lrclib_id"] == 31738
     assert out.loc[1, "lyrics"] == SINGLE["matches"][0]["plainLyrics"].strip()
     assert out.loc[2:, "lrclib_id"].isna().all() and out.loc[2:, "lyrics"].isna().all()
@@ -126,4 +128,6 @@ def test_real_bronze_file_builds_consistent_rows():
     assert rows["lastfm_url"].is_unique
     assert (rows["has_lyrics"] == rows["lyrics"].notna()).all()
     assert (rows["has_lyrics"] == (rows["n_matches"] > 0)).all()
+    assert (rows["has_lyrics"] == (rows["n_agree"] > 0)).all()
+    assert (rows["n_agree"] <= rows["n_matches"]).all()
     assert rows.loc[rows["has_lyrics"], "lyrics"].str.strip().ne("").all()

@@ -39,9 +39,11 @@ def load_records(input_glob):
 
 def to_row(record):
     match = best_match(record)
+    keys = [word_key(m["plainLyrics"]) for m in lyric_matches(record)]
     return {"lastfm_url": record["lastfm_url"],
             "has_lyrics": match is not None,
-            "n_matches": len(lyric_matches(record)),
+            "n_matches": len(keys),
+            "n_agree": keys.count(word_key(match["plainLyrics"])) if match else 0,
             "lrclib_id": match["id"] if match else None,
             "lyrics": match["plainLyrics"].strip() if match else None}
 
