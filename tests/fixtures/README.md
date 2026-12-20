@@ -10,5 +10,6 @@ Rebuild with `python tests/fixtures/make_fixtures.py` (needs the real files in `
 | `mapping/lookup_vad_lexicon_sample.txt` | Made up, not from the real NRC VAD file (the lexicon must not be redistributed) | Terms and scores are invented. |
 | `mapping/lookup_vad_overrides_sample.csv` | Made up | Terms and targets are invented. |
 | `mapping/lookup_gems_sample.csv` | Made up | Terms and weights are invented. GEMS columns are in a different order from `GEMS_COLS` (tension first) so `test_exact` proves columns are read by name. `glimmery` and `glowish` differ only in `reason`; `humdrum` is the all-zero row. |
+| `interim/lyrics/lyrics_with_muse_seeds_sample.csv` | Made up, in the shape of `data/interim/lyrics/lyrics_with_muse_seeds.csv` | Everything; lyrics are dummy text. Seeds are real `lookup_gems.csv` terms so `main` runs on the committed table: song a has two mapped seeds and the all-zero `crunchy`, song c has no mapped seed and is dropped. |
 
-`interim/` and `processed/` are empty for now.
+`processed/` is empty for now.
