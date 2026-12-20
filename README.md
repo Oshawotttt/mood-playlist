@@ -34,6 +34,38 @@ python scripts/fetch_lrclib.py --all        # all 90,001 songs
 python scripts/fetch_lrclib.py --all --start 0 --end 30000
 ```
 
+### Silver
+
+Run from repo root, after Bronze. Each dataset is cleaned and joined with its own labels.
+
+#### Lyrics
+
+Song files, written to `data/interim/lyrics/`.
+
+**Matched lyrics.** Picks one LRCLIB lyrics text per MuSe song: the one most uploads agree on. Writes `matched_lyrics_<run>.csv`, named after the input (`muse_all_*.jsonl` gives `matched_lyrics_all.csv`). Takes `--input PATH` (a path or quoted glob, default `data/raw/lrclib/muse_all_*.jsonl`) and `--output PATH`.
+
+```sh
+python scripts/build_matched_lyrics.py                                                 # all data/raw/lrclib/muse_all_*.jsonl files
+python scripts/build_matched_lyrics.py --input data/raw/lrclib/muse_all_0-1000.jsonl   # one file
+```
+
+**Lyrics with MuSe seeds.** Needs matched lyrics first. Keeps songs with lyrics and adds MuSe's artist, track and seeds next to LRCLIB's artist, track and album. Writes `lyrics_with_muse_seeds.csv`. Takes `--lrclib PATH` (default `data/interim/lyrics/matched_lyrics_all.csv`), `--muse PATH` (default `data/raw/muse/muse_v3.csv`) and `--output PATH`.
+
+```sh
+python scripts/build_lyrics_with_muse_seeds.py   # defaults
+python scripts/build_lyrics_with_muse_seeds.py --lrclib data/interim/lyrics/matched_lyrics_all_0-1000.csv --muse data/raw/muse/muse_v3.csv --output data/interim/lyrics/lyrics_with_muse_seeds_0-1000.csv
+```
+
+#### Prompt
+
+Prompt files, written to `data/interim/prompt/`.
+
+**ED situations.** Keeps the first utterance of each EmpatheticDialogues conversation. Writes `ed_situations.csv`. Takes no arguments.
+
+```sh
+python scripts/build_ed_situations.py
+```
+
 ## EDA
 
 [proposal/DAP_IEDA_Template.ipynb](proposal/DAP_IEDA_Template.ipynb) runs top to bottom from `proposal/`. It needs `pandas`, `numpy`, `matplotlib` and `langdetect`. The failed Last.fm tag fetch is kept in [proposal/FAILED_edas.ipynb](proposal/FAILED_edas.ipynb).
