@@ -15,10 +15,10 @@ def dedupe_muse(muse):
     """One row per spotify_id: seeds are the group's union, other columns come from the row with the most
     number_of_emotion_tags (ties: first in file order). Rows without a spotify_id are never merged."""
     muse = muse.reset_index(drop=True)
-    has_id = muse[muse["spotify_id"].notna()]
+    groups = muse[muse["spotify_id"].notna()].groupby("spotify_id", sort=False)
     # idxmax returns the first maximum, which gives the file-order tie rule.
-    kept_index = has_id.groupby("spotify_id", sort=False)["number_of_emotion_tags"].idxmax()
-    group_seeds = has_id.groupby("spotify_id", sort=False)["seeds"].agg(list)
+    kept_index = groups["number_of_emotion_tags"].idxmax()
+    group_seeds = groups["seeds"].agg(list)
     out = muse.copy()
     for spotify_id, kept in kept_index.items():
         out.at[kept, "seeds"] = union_seeds(muse.at[kept, "seeds"], group_seeds[spotify_id])
