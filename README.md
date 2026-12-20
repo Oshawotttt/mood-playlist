@@ -66,6 +66,16 @@ Prompt files, written to `data/interim/prompt/`.
 python scripts/build_ed_situations.py
 ```
 
+### Mapping
+
+Files in `data/mapping/` start with `map_`. `scripts/map_vad.py` maps a MuSe seed or an ED emotion to a `(valence, arousal, dominance)` tuple from the NRC VAD Lexicon v2.1 (scores −1..1). The lexicon is not in the repo (licence: do not redistribute). Download `NRC-VAD-Lexicon-v2.1.zip` from [saifmohammad.com](https://saifmohammad.com/WebPages/nrc-vad.html) and copy `NRC-VAD-Lexicon-v2.1.txt` to `data/mapping/map_vad_lexicon.txt`. The 19 hand-written overrides in `data/mapping/map_vad_overrides.csv` (columns `term, lexicon_term`) are committed. A term with no lexicon entry and no override maps to `None`.
+
+```python
+to_vad = make_vad_mapper(load_lexicon(), load_overrides())
+ed["vad"] = ed["emotion"].map(to_vad)
+muse["seed_vads"] = muse["seeds"].apply(lambda seeds: [to_vad(s) for s in seeds])
+```
+
 ## EDA
 
 [proposal/DAP_IEDA_Template.ipynb](proposal/DAP_IEDA_Template.ipynb) runs top to bottom from `proposal/`. It needs `pandas`, `numpy`, `matplotlib` and `langdetect`. The failed Last.fm tag fetch is kept in [proposal/FAILED_edas.ipynb](proposal/FAILED_edas.ipynb).
