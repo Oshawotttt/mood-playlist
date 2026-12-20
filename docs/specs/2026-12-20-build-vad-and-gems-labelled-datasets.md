@@ -194,11 +194,14 @@ def label_prompts(ed: pd.DataFrame, mapper: Mapper) -> pd.DataFrame
   - Label columns are spread out by name (`mapper.cols`, one float column per dimension), not stored as one tuple column (user: "okay"). Doc delta.
   - Output columns: lyrics `lastfm_url, lyrics, seeds, n_seeds, n_seeds_mapped` + `mapper.cols`; prompt `split, conv_id, emotion, situation` + `mapper.cols` (user: "okay"). Doc delta.
 - **Acceptance criteria:**
-  - [ ] Each fixture situation gets its emotion's vector (`tests/test_label_prompts.py`).
-  - [ ] A situation whose emotion maps to `None` (all-zero GEMS row) is absent (`tests/test_label_prompts.py`).
-  - [ ] Output columns equal the decided list in order (`tests/test_label_prompts.py`).
-  - [ ] `main --mapper gems --input <dir>/ed_situations_sample.csv` with the default output dir patched to `tmp_path` writes `map_gems_ed_situations_sample.csv`; with `--output <tmp_path>/x.csv` it writes `x.csv` (`tests/test_label_prompts.py`).
+  - [x] Each fixture situation gets its emotion's vector (`tests/test_label_prompts.py`).
+  - [x] A situation whose emotion maps to `None` (all-zero GEMS row) is absent (`tests/test_label_prompts.py`).
+  - [x] Output columns equal the decided list in order (`tests/test_label_prompts.py`).
+  - [x] `main --mapper gems --input <dir>/ed_situations_sample.csv` with the default output dir patched to `tmp_path` writes `map_gems_ed_situations_sample.csv`; with `--output <tmp_path>/x.csv` it writes `x.csv` (`tests/test_label_prompts.py`).
 - **Doc deltas:** README.md: how to run `label_prompts.py`, inputs, outputs. ARCHITECTURE.md Mapping layer: `map_<mapper>_<input stem>.csv` outputs in `data/mapping/` (git-ignored), columns, drop rule.
+  - The input is read with `dtype=str, keep_default_na=False`, so free-text situations such as "NA" stay strings and `conv_id` is not parsed. No doc beyond the code comment.
+  - `first_utterance` is in the input but not in the output, which follows the decided column list. ARCHITECTURE.md columns line.
+  - The test fixture emotions are real ED labels, so `main --mapper gems` runs on the committed table. Documented in `tests/fixtures/README.md`.
 
 ## Human checks
 
