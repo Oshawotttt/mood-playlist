@@ -148,17 +148,20 @@ Starting branch: `feat/scripts-silver-clean-first`
   - `scripts/build_ed_situations.py` is renamed to `scripts/clean_ed.py` and holds the cleaning (user); output is `data/interim/prompt/ed_clean.csv` (user), same columns as before (`split, conv_id, emotion, situation, first_utterance`); the script prints how many rows each step dropped (user: ok). Doc delta: script name.
   - Steps run in order: strip, no-letter drop, lazy-list drop, cross-split drop, repeats. Cross-split runs before repeats: otherwise `My cat died.` (train sad, valid sad) collapses to 1 row and survives. ADR 0002.
 - **Acceptance criteria:**
-  - [ ] `"  1 "` and `"2"` are dropped; `"Lies"` stays (`tests/test_clean_ed.py`).
-  - [ ] Two copies with one label become 1 row, the first in file order (same file).
-  - [ ] `sad, sad, lonely` becomes 1 `sad` row; `terrified, confident` drops both rows (same file).
-  - [ ] A text in train and valid with the same label drops both rows (same file).
-  - [ ] `C`, `I've got`, `her` are dropped; `boy` stays (same file).
-  - [ ] On real data: no `situation` without a letter, no repeated `situation`, no text in more than one `split` (pandas check on `ed_clean.csv` after `python scripts/clean_ed.py`; skipped if raw ED is absent).
-  - [ ] `python -m pytest -q` passes.
+  - [x] `"  1 "` and `"2"` are dropped; `"Lies"` stays (`tests/test_clean_ed.py`).
+  - [x] Two copies with one label become 1 row, the first in file order (same file).
+  - [x] `sad, sad, lonely` becomes 1 `sad` row; `terrified, confident` drops both rows (same file).
+  - [x] A text in train and valid with the same label drops both rows (same file).
+  - [x] `C`, `I've got`, `her` are dropped; `boy` stays (same file).
+  - [x] On real data: no `situation` without a letter, no repeated `situation`, no text in more than one `split` (pandas check on `ed_clean.csv` after `python scripts/clean_ed.py`; skipped if raw ED is absent).
+  - [x] `python -m pytest -q` passes.
 - **Doc deltas:**
   - New ADR `docs/adr/0002-ed-situation-cleaning-rules.md`: the cleaning rules and their order (strip; drop no-letter; drop `C`, `I've got`, `her`; drop texts in more than one split; one row per repeated text, winning label, ties dropped).
   - docs/ARCHITECTURE.md, Data layers: `build_ed_situations.py` renamed to `clean_ed.py`, output `prompt/ed_clean.csv`; silver scripts named `clean_*` clean one raw source, `build_*` pick from or join cleaned files. Delete the Status line "ED needs cleaning…".
   - README.md: script name `clean_ed.py` and output `ed_clean.csv` in the ED situations entry.
+  - Each step is its own function in a `STEPS` list; `clean_situations` prints `<n> rows dropped: <step>` after each. On real data: 21 no letter, 3 lazy, 4 cross-split, 388 repeats; 24,850 → 24,434 rows. `transient`.
+  - The winning-label step loops over text groups in Python (~10 s on real ED); fast enough for a one-off script, so not vectorised. `transient`.
+  - The real-data check is a pytest test (skipped when raw ED is absent) that runs `main()` with `PROMPT_DIR` monkeypatched to a tmp dir; `clean_ed.py` keeps taking no arguments. `transient`.
 
 ### S5 — Delete stale datasets
 
@@ -185,4 +188,4 @@ Starting branch: `feat/scripts-silver-clean-first`
 
 - [ ] S1: open `data/interim/lyrics/muse_clean.csv`, find `spotify_id` `00Dfku0uAqsx21N8yxv9yk` (My Vitriol). Expected: one row, track "Always: Your Way" (the row with 6 emotion tags beats "Always Your Way" with 1), seeds `['driving', 'optimistic']`.
 - [ ] S3, after your own fetch (`python scripts/fetch_lrclib.py`, `python scripts/build_matched_lyrics.py`, `python scripts/build_lyrics_with_muse_seeds.py`): read 10 random rows of `lyrics_with_muse_seeds.csv`. Expected: all English lyrics.
-- [ ] S4: look up `I used to be afraid of the dark` in `ed_clean.csv`. Expected: 1 row, `afraid` (afraid ×2, angry, terrified). `Going roller coaster riding`: no row.
+- [ ] S4: look up `I used to be afraid of the dark but now I am not so much, I had a nightlight for a long time` in `ed_clean.csv`. Expected: 1 row, `afraid` (raw: afraid ×5, angry, terrified). `Going roller coaster riding`: no row.
