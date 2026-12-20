@@ -76,6 +76,14 @@ ed["vad"] = ed["emotion"].map(to_vad)
 muse["seed_vads"] = muse["seeds"].apply(lambda seeds: [to_vad(s) for s in seeds])
 ```
 
+`scripts/map_gems.py` maps a seed or an emotion to 8 GEMS weights (wonder, tenderness, nostalgia, peacefulness, power, joyful_activation, tension, sadness; transcendence dropped) from the hand-written `data/mapping/map_gems.csv` (committed). One table holds all 276 MuSe seeds and 32 ED emotions, one row per word; `reason` explains each row and is not read. An all-zero row or a term not in the table maps to `None`.
+
+```python
+to_gems = make_gems_mapper(load_gems_table())
+ed["gems"] = ed["emotion"].map(to_gems)
+muse["seed_gems"] = muse["seeds"].apply(lambda seeds: [to_gems(s) for s in seeds])
+```
+
 ## EDA
 
 [proposal/DAP_IEDA_Template.ipynb](proposal/DAP_IEDA_Template.ipynb) runs top to bottom from `proposal/`. It needs `pandas`, `numpy`, `matplotlib` and `langdetect`. The failed Last.fm tag fetch is kept in [proposal/FAILED_edas.ipynb](proposal/FAILED_edas.ipynb).
