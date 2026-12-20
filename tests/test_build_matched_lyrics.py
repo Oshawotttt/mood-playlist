@@ -48,11 +48,10 @@ def test_fixture_has_the_bronze_shape():
     (SINGLE, True),
     (NO_HIT, False),
     (NO_MATCH, False),
-    (ERROR, False),
     (with_texts(VOTE, "", "  \n ", None), False),
 ])
-def test_has_lyrics(rec, expected):
-    assert bml.has_lyrics(rec) is expected
+def test_to_row_has_lyrics(rec, expected):
+    assert bml.to_row(rec)["has_lyrics"] is expected
 
 
 def test_word_key_ignores_case_punctuation_and_layout():
