@@ -14,6 +14,7 @@ SAMPLE_SEED = 42
 
 
 MUSE_CSV = RAW / "muse" / "muse_v3.csv"
+MUSE_CLEAN_CSV = LYRICS_DIR / "muse_clean.csv"
 
 
 def load_muse(path=MUSE_CSV):
