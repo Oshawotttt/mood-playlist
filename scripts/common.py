@@ -11,6 +11,7 @@ PROMPT_DIR = INTERIM / "prompt"
 MAPPING = ROOT / "data" / "mapping"
 MAP_VAD_LEXICON = MAPPING / "map_vad_lexicon.txt"
 MAP_VAD_OVERRIDES = MAPPING / "map_vad_overrides.csv"
+MAP_GEMS = MAPPING / "map_gems.csv"
 
 SAMPLE_SIZE = 1000
 SAMPLE_SEED = 42

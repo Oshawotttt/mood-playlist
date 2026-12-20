@@ -1,0 +1,302 @@
+term,wonder,tenderness,nostalgia,peacefulness,power,joyful_activation,tension,sadness,reason
+acerbic,0,0,0,0,0.4,0,0.6,0,Sharp biting tone: edgy unease (tension) with forceful bite (power).
+afraid,0,0,0,0,0,0,1,0,Fear is the core of GEMS tension.
+aggressive,0,0,0,0,0.6,0,0.4,0,Forceful attack (power) with a hostile edge (tension).
+agreeable,0,0.3,0,0.5,0,0.2,0,0,Pleasant and easygoing: calm with some warmth and light cheer.
+airy,0.4,0,0,0.6,0,0,0,0,Light open sound: calm with a floating sense of wonder.
+ambitious,0.3,0,0,0,0.7,0,0,0,Striving and grand: strength (power) reaching for the awe-inspiring (wonder).
+amiable,0,0.5,0,0.2,0,0.3,0,0,Friendly warmth (tenderness) with light cheer and ease.
+angry,0,0,0,0,0.3,0,0.7,0,GEMS has no anger. Mostly tension; some power for the forceful energy.
+angst-ridden,0,0,0,0,0,0,0.6,0.4,Anxious inner turmoil (tension) with despair (sadness).
+animated,0,0,0,0,0.2,0.8,0,0,Lively and spirited is joyful activation; some vigour (power).
+annoyed,0,0,0,0,0,0,1,0,Low-level irritation: unease with no forceful energy.
+anticipating,0,0,0,0,0,0.6,0.4,0,Eager excitement with unresolved suspense.
+anxious,0,0,0,0,0,0,1,0,Worry and nervousness are GEMS tension.
+apocalyptic,0.2,0,0,0,0.3,0,0.5,0,Doom and dread (tension) on a massive scale (power) with awe (wonder).
+apprehensive,0,0,0,0,0,0,1,0,Uneasy expectation is tension.
+ashamed,0,0,0,0,0,0,0.4,0.6,GEMS has no shame. Mostly low and withdrawn (sadness) with some inner unease (tension).
+athletic,0,0,0,0,0.6,0.4,0,0,Physical drive and vigour (power) with energetic fun (joyful activation).
+atmospheric,0.5,0,0,0.3,0,0,0.2,0,Immersive mood-setting sound: wonder with calm and a little mystery (tension).
+austere,0,0,0,0.3,0,0,0.3,0.4,Stark and severe: bare sadness with stillness and some unease.
+autumnal,0,0,0.6,0,0,0,0,0.4,Fading-season feeling: nostalgia with gentle melancholy (sadness).
+belligerent,0,0,0,0,0.5,0,0.5,0,Combative hostility: force (power) and agitation (tension) in equal parts.
+benevolent,0,0.7,0,0.3,0,0,0,0,Kindly goodwill is tenderness; settled calm (peacefulness).
+bitter,0,0,0,0,0,0,0.5,0.5,Resentful hurt: sadness with agitated unease (tension).
+bittersweet,0,0.2,0.5,0,0,0,0,0.3,Happy memories touched with loss: nostalgia with sadness and affection (tenderness).
+bleak,0,0,0,0,0,0,0.2,0.8,Desolate and hopeless: sadness with some unease (tension).
+boisterous,0,0,0,0,0.3,0.7,0,0,Noisy high spirits (joyful activation) with forceful energy (power).
+bombastic,0,0,0,0,0.8,0.2,0,0,Overblown grandeur is power; some excitement (joyful activation).
+brash,0,0,0,0,0.6,0.4,0,0,Bold and loud (power) with high-spirited energy (joyful activation).
+brassy,0,0,0,0,0.6,0.4,0,0,Bold blaring sound (power) with exuberance (joyful activation).
+bravado,0,0,0,0,0.8,0.2,0,0,Swaggering show of courage is power; some exhilaration (joyful activation).
+bright,0.3,0,0,0,0,0.7,0,0,Sunny and vivid (joyful activation) with a sparkle of wonder.
+brittle,0,0,0,0,0,0,0.6,0.4,Fragile and easily broken: nervous unease (tension) with sadness.
+brooding,0,0,0,0,0,0,0.5,0.5,Dark dwelling thoughts: sadness with simmering tension.
+calm,0,0,0,1,0,0,0,0,Direct match to GEMS peacefulness.
+campy,0.2,0,0,0,0,0.8,0,0,Over-the-top playful fun is joyful activation; some theatrical amazement (wonder).
+capricious,0,0,0,0,0,0.6,0.4,0,Unpredictable whims: playful energy (joyful activation) with restless instability (tension).
+carefree,0,0,0,0.4,0,0.6,0,0,Untroubled fun (joyful activation) with relaxed ease (peacefulness).
+caring,0,1,0,0,0,0,0,0,Warmth and affection toward others is GEMS tenderness.
+cathartic,0,0,0,0.2,0.4,0,0,0.4,Emotional release: working through sadness with force (power) toward relief (peacefulness).
+celebratory,0,0,0,0,0,1,0,0,Celebration is joyful activation.
+cerebral,0.6,0,0,0.4,0,0,0,0,Intellectual and absorbing: fascination (wonder) with calm focus (peacefulness).
+cheerful,0,0,0,0,0,1,0,0,Cheer is joyful activation.
+child-like,0.2,0.4,0,0,0,0.4,0,0,Innocent play: tenderness and joy with a sense of wonder.
+circular,0,0,0,0,0,0,0,0,Dropped: describes song structure not a feeling. All-zero row means skip.
+clinical,0,0,0,0.6,0,0,0.4,0,Cool and detached: still and unemotional (peacefulness) with a cold edge (tension).
+cold,0,0,0,0,0,0,0.5,0.5,Emotionally distant: sadness with an unwelcoming edge (tension).
+comic,0,0,0,0,0,1,0,0,Humour and fun are joyful activation.
+complex,0,0,0,0,0,0,0,0,Dropped: describes musical structure not a feeling. All-zero row means skip.
+confident,0,0,0,0,1,0,0,0,Feeling strong and capable is GEMS power.
+confrontational,0,0,0,0,0.6,0,0.4,0,Challenging and combative: force (power) with hostility (tension).
+consoling,0,0.7,0,0.3,0,0,0,0,Comforting is tenderness; calming ease (peacefulness).
+content,0,0,0,1,0,0,0,0,Satisfied calm is GEMS peacefulness.
+crunchy,0,0,0,0,0,0,0,0,Dropped: describes guitar or production sound not a feeling. All-zero row means skip.
+cynical,0,0,0,0,0,0,0.5,0.5,Distrustful negativity: unease (tension) with disillusioned sadness.
+dark,0,0,0,0,0,0,0.5,0.5,Gloomy and ominous: tension and sadness in equal parts.
+defiant,0,0,0,0,0.8,0,0.2,0,Standing firm against others is power; some conflict (tension).
+delicate,0,0.6,0,0.4,0,0,0,0,Fragile and gentle: tenderness with calm (peacefulness).
+demonic,0,0,0,0,0.3,0,0.7,0,Evil menace (tension) with dark force (power).
+desperate,0,0,0,0,0,0,0.6,0.4,Frantic hopelessness: tension with sadness.
+detached,0,0,0,0.5,0,0,0,0.5,Emotionally withdrawn: still calm (peacefulness) with a numb sadness.
+devastated,0,0,0,0,0,0,0,1,Intense grief is sadness.
+devotional,0.2,0.5,0,0.3,0,0,0,0,Religious devotion: loving reverence (tenderness) with calm and awe (wonder). Transcendence was dropped.
+difficult,0,0,0,0,0,0,1,0,Challenging uneasy listening is tension.
+dignified,0,0,0,0.4,0.6,0,0,0,Composed and noble: strength (power) with calm (peacefulness).
+disappointed,0,0,0,0,0,0,0,1,Let-down feeling is sadness.
+disgusted,0,0,0,0,0,0,0,0,Dropped: revulsion has no GEMS counterpart and neither tension nor power describes it. All-zero row means skip.
+distraught,0,0,0,0,0,0,0.4,0.6,Deeply upset: grief (sadness) with agitation (tension).
+dramatic,0.2,0,0,0,0.5,0,0.3,0,Heightened emotion: power with suspense (tension) and awe (wonder).
+dreamy,0.5,0,0,0.5,0,0,0,0,Floating reverie: wonder with calm (peacefulness).
+driving,0,0,0,0,0.6,0.4,0,0,Relentless forward momentum (power) with energy (joyful activation).
+druggy,0.5,0,0,0.3,0,0,0.2,0,Altered hazy state: wonder with drowsy calm and a disorienting edge (tension).
+earnest,0,0.6,0,0,0.4,0,0,0,Sincere and heartfelt (tenderness) with conviction (power).
+earthy,0,0,0.4,0.6,0,0,0,0,Grounded and natural: calm with a rootsy sense of the past (nostalgia).
+ebullient,0,0,0,0,0,1,0,0,Bubbling enthusiasm is joyful activation.
+eccentric,0.4,0,0,0,0,0.6,0,0,Quirky and unconventional: playful fun (joyful activation) with surprise (wonder).
+ecstatic,0.2,0,0,0,0,0.8,0,0,Overwhelming joy (joyful activation) with a touch of awe (wonder).
+eerie,0.3,0,0,0,0,0,0.7,0,Strange unsettling mood: tension with uncanny wonder.
+effervescent,0,0,0,0,0,1,0,0,Bubbly liveliness is joyful activation.
+elaborate,0,0,0,0,0,0,0,0,Dropped: describes arrangement not a feeling. All-zero row means skip.
+elegant,0.3,0.2,0,0.5,0,0,0,0,Graceful refinement: calm with admiration (wonder) and gentleness (tenderness).
+elegiac,0,0,0.3,0,0,0,0,0.7,Lament for the lost: sadness with remembrance (nostalgia).
+embarrassed,0,0,0,0,0,0,0.6,0.4,GEMS has no embarrassment. Awkward discomfort (tension) with some deflation (sadness). More arousal than ashamed.
+energetic,0,0,0,0,0.3,0.7,0,0,High energy (joyful activation) with vigour (power).
+enigmatic,0.6,0,0,0,0,0,0.4,0,Puzzling mystery: wonder with unresolved unease (tension).
+epic,0.4,0,0,0,0.6,0,0,0,Grand and heroic: power with awe (wonder).
+erotic,0,0.6,0,0,0,0.2,0.2,0,Sexual desire: intimacy (tenderness) with arousal (joyful activation) and charged anticipation (tension).
+ethereal,0.7,0,0,0.3,0,0,0,0,Otherworldly delicacy: wonder with calm (peacefulness).
+euphoric,0.2,0,0,0,0,0.8,0,0,Intense elation (joyful activation) with awe (wonder).
+excited,0,0,0,0,0,1,0,0,High-energy positive feeling is GEMS joyful activation.
+exciting,0,0,0,0,0,1,0,0,Excitement is joyful activation.
+exotic,0,0,0,0,0,0,0,0,Dropped: describes unfamiliar instruments or scales not a feeling. All-zero row means skip.
+explosive,0,0,0,0,0.7,0.3,0,0,Bursting force (power) with exhilaration (joyful activation).
+exuberant,0,0,0,0,0,1,0,0,Overflowing high spirits are joyful activation.
+faithful,0,0.6,0,0.4,0,0,0,0,Loyalty and faith: devotion (tenderness) with steady calm (peacefulness). Transcendence was dropped.
+feral,0,0,0,0,0.6,0,0.4,0,Wild and untamed: raw force (power) with menace (tension).
+feverish,0,0,0,0,0,0.4,0.6,0,Frenzied heat: agitation (tension) with frantic energy (joyful activation).
+fierce,0,0,0,0,0.8,0,0.2,0,Ferocious intensity is power; some menace (tension).
+fiery,0,0,0,0,0.7,0.3,0,0,Passionate heat: power with excitement (joyful activation).
+flashy,0,0,0,0,0.3,0.7,0,0,Showy and dazzling: fun energy (joyful activation) with bold display (power).
+flowing,0.3,0,0,0.7,0,0,0,0,Smooth continuous motion: calm with gentle wonder.
+fractured,0,0,0,0,0,0,0.6,0.4,Broken and disjointed: unease (tension) with a sense of loss (sadness).
+freewheeling,0,0,0,0.3,0,0.7,0,0,Loose and spontaneous: fun (joyful activation) with relaxed ease (peacefulness).
+fun,0,0,0,0,0,1,0,0,Fun is joyful activation.
+funereal,0,0,0,0,0,0,0,1,Mournful and solemn is sadness.
+furious,0,0,0,0,0.4,0,0.6,0,Stronger than angry: more power for the higher intensity.
+gentle,0,0.6,0,0.4,0,0,0,0,Soft kindness: tenderness with calm (peacefulness).
+giddy,0,0,0,0,0,1,0,0,Dizzy excitement is joyful activation.
+gleeful,0,0,0,0,0,1,0,0,Glee is joyful activation.
+gloomy,0,0,0,0,0,0,0,1,Gloom is sadness.
+good-natured,0,0.5,0,0,0,0.5,0,0,Kindly and cheerful: tenderness and joyful activation in equal parts.
+graceful,0.4,0,0,0.6,0,0,0,0,Elegant ease: calm with admiration (wonder).
+grateful,0,0.7,0,0.3,0,0,0,0,Warm thankfulness (tenderness) with settled ease (peacefulness).
+greasy,0,0,0,0,0,0,0,0,Dropped: describes a dirty guitar or groove sound not a feeling. All-zero row means skip.
+grim,0,0,0,0,0,0,0.4,0.6,Stern and dark: sadness with foreboding (tension).
+gritty,0,0,0,0,0.7,0,0.3,0,Raw and tough: power with a harsh edge (tension).
+guilty,0,0,0,0,0,0,0.4,0.6,GEMS has no guilt. Regret (sadness) with inner unease (tension).
+gutsy,0,0,0,0,1,0,0,0,Bold courage is power.
+halloween,0,0,0,0,0,0.4,0.6,0,Spooky fun: fear (tension) with playful excitement (joyful activation).
+happy,0,0,0,0,0,1,0,0,Happiness is joyful activation.
+harsh,0,0,0,0,0.4,0,0.6,0,Abrasive and severe: unease (tension) with force (power).
+hedonistic,0,0.2,0,0,0,0.8,0,0,Pleasure seeking is joyful activation; some sensual indulgence (tenderness).
+hopeful,0,0,0,0.4,0,0.6,0,0,Positive looking-forward (joyful activation) with calm reassurance (peacefulness).
+hostile,0,0,0,0,0.4,0,0.6,0,Antagonistic threat (tension) with aggression (power).
+humorous,0,0,0,0,0,1,0,0,Humour is joyful activation.
+hungry,0,0,0,0,0,0,0,0,Dropped: the tag describes drive or style rather than a feeling GEMS covers. All-zero row means skip.
+hymn-like,0.2,0.3,0,0.5,0,0,0,0,Like a hymn: calm reverence with devotion (tenderness) and awe (wonder). Transcendence was dropped.
+hyper,0,0,0,0,0,0.7,0.3,0,Overexcited: high energy (joyful activation) with restless jitter (tension).
+hypnotic,0.6,0,0,0.4,0,0,0,0,Trance-inducing: absorbing wonder with steady calm (peacefulness).
+impressed,1,0,0,0,0,0,0,0,Admiration and amazement are GEMS wonder.
+indulgent,0,0.4,0,0,0,0.6,0,0,Self-gratifying pleasure (joyful activation) with sensual comfort (tenderness).
+innocent,0,0.7,0,0.3,0,0,0,0,Pure and guileless: tenderness with calm (peacefulness).
+insular,0,0,0,0.4,0,0,0,0.6,Inward and closed-off: withdrawn sadness with quiet (peacefulness).
+intense,0,0,0,0,0.6,0,0.4,0,Strong concentrated feeling: power with tension.
+intimate,0,1,0,0,0,0,0,0,Closeness is tenderness.
+introspective,0,0,0.3,0.4,0,0,0,0.3,Looking inward: quiet reflection (peacefulness) with melancholy (sadness) and memory (nostalgia).
+ironic,0,0,0,0,0,0.6,0.4,0,Detached mocking humour (joyful activation) with a critical edge (tension).
+irreverent,0,0,0,0,0.3,0.7,0,0,Cheeky disrespect: fun (joyful activation) with boldness (power).
+jealous,0,0,0,0,0,0,0.5,0.5,GEMS has no jealousy. Agitated resentment (tension) and sense of loss (sadness) in equal parts.
+jittery,0,0,0,0,0,0,1,0,Nervous restlessness is tension.
+jovial,0,0.2,0,0,0,0.8,0,0,Hearty good cheer (joyful activation) with friendliness (tenderness).
+joyful,0,0,0,0,0,1,0,0,Joy is GEMS joyful activation.
+joyous,0,0,0,0,0,1,0,0,Joy is joyful activation.
+kinetic,0,0,0,0,0.4,0.6,0,0,Constant motion: energy (joyful activation) with drive (power).
+knotty,0,0,0,0,0,0,0,0,Dropped: describes intricate musical structure not a feeling. All-zero row means skip.
+laid-back,0,0,0,1,0,0,0,0,Relaxed ease is peacefulness.
+languid,0,0,0,0.8,0,0,0,0.2,Slow and listless: calm (peacefulness) with a touch of weariness (sadness).
+lazy,0,0,0,1,0,0,0,0,Unhurried idleness is peacefulness.
+light,0,0,0,0.5,0,0.5,0,0,Light-hearted: easy cheer (joyful activation) with calm (peacefulness).
+literate,0,0,0,0,0,0,0,0,Dropped: describes the lyrics' writing style not a feeling. All-zero row means skip.
+lively,0,0,0,0,0,1,0,0,Liveliness is joyful activation.
+lonely,0,0,0.3,0,0,0,0,0.7,Mostly sadness; some longing for absent people (nostalgia).
+lush,0.6,0.4,0,0,0,0,0,0,Rich and full: wonder with warmth (tenderness).
+lyrical,0,0,0,0,0,0,0,0,Dropped: describes melodic or lyric style not a feeling. All-zero row means skip.
+macabre,0,0,0,0,0,0,0.8,0.2,Grim fascination with death: dread (tension) with gloom (sadness).
+malevolent,0,0,0,0,0.3,0,0.7,0,Evil intent: menace (tension) with dark force (power).
+manic,0,0,0,0,0,0.5,0.5,0,Frenzied energy: agitation (tension) and wild excitement (joyful activation) in equal parts.
+marching,0,0,0,0,0.8,0.2,0,0,Steady martial stride is power; some drive (joyful activation).
+martial,0,0,0,0,1,0,0,0,Military might is power.
+meandering,0.3,0,0,0.7,0,0,0,0,Wandering and unhurried: calm with drifting curiosity (wonder).
+mechanical,0,0,0,0,0,0,0,0,Dropped: describes rigid rhythm or sound not a feeling. All-zero row means skip.
+meditative,0.2,0,0,0.8,0,0,0,0,Contemplative calm (peacefulness) with absorption (wonder).
+melancholy,0,0,0.2,0,0,0,0,0.8,Pensive sadness with wistful memory (nostalgia).
+mellow,0,0,0,1,0,0,0,0,Soft relaxed calm is peacefulness.
+menacing,0,0,0,0,0.2,0,0.8,0,Threat is tension; some looming force (power).
+messy,0,0,0,0,0,0,0,0,Dropped: describes loose sound or production not a feeling. All-zero row means skip.
+mighty,0,0,0,0,1,0,0,0,Might is power.
+monastic,0.3,0,0,0.7,0,0,0,0,Cloistered contemplation: calm with reverent awe (wonder). Transcendence was dropped.
+monumental,0.4,0,0,0,0.6,0,0,0,Massive grandeur: power with awe (wonder).
+motoric,0,0,0,0,0.6,0.4,0,0,Mechanical driving pulse (power) with propulsive energy (joyful activation).
+mysterious,0.6,0,0,0,0,0,0.4,0,Unknown and intriguing: wonder with suspense (tension).
+mystical,0.7,0,0,0.3,0,0,0,0,Spiritual mystery: wonder with serene calm (peacefulness). Transcendence was dropped.
+naive,0,0.6,0,0,0,0.4,0,0,Simple and innocent: tenderness with carefree joy (joyful activation).
+narcotic,0.4,0,0,0.6,0,0,0,0,Drugged haze: drowsy calm (peacefulness) with dreamlike wonder.
+narrative,0,0,0,0,0,0,0,0,Dropped: describes storytelling lyrics not a feeling. All-zero row means skip.
+negative,0,0,0,0,0,0,0.5,0.5,General bad feeling: sadness and tension in equal parts.
+nervous,0,0,0,0,0,0,1,0,Nervousness is tension.
+nihilistic,0,0,0,0,0,0,0.4,0.6,Belief in nothing: despair (sadness) with bleak unease (tension).
+noble,0.2,0,0,0.2,0.6,0,0,0,Lofty dignity: strength (power) with calm and admiration (wonder).
+nocturnal,0.3,0,0,0.5,0,0,0.2,0,Night mood: stillness (peacefulness) with mystery (wonder) and some unease (tension).
+nostalgic,0,0,1,0,0,0,0,0,Direct match to GEMS nostalgia.
+ominous,0,0,0,0,0,0,1,0,Foreboding is tension.
+optimistic,0,0,0,0.4,0,0.6,0,0,Hopeful outlook: positive energy (joyful activation) with reassurance (peacefulness). Same split as hopeful.
+opulent,0.6,0,0,0,0.4,0,0,0,Lavish richness: awe (wonder) with grandeur (power).
+organic,0,0.3,0,0.7,0,0,0,0,Natural and unforced: calm with warmth (tenderness).
+ornate,0,0,0,0,0,0,0,0,Dropped: describes decorated arrangement not a feeling. All-zero row means skip.
+outraged,0,0,0,0,0.4,0,0.6,0,Indignant anger: same split as furious.
+outrageous,0,0,0,0,0.3,0.7,0,0,Shocking and over the top: wild fun (joyful activation) with boldness (power).
+paranoid,0,0,0,0,0,0,1,0,Suspicious fear is tension.
+passionate,0,0.5,0,0,0.5,0,0,0,Strong feeling: ardent affection (tenderness) and intensity (power) in equal parts.
+pastoral,0,0,0.3,0.7,0,0,0,0,Countryside idyll: calm with rustic nostalgia.
+peaceful,0,0,0,1,0,0,0,0,Direct match to GEMS peacefulness.
+perky,0,0,0,0,0,1,0,0,Bright and bouncy is joyful activation.
+philosophical,0.5,0,0,0.5,0,0,0,0,Thoughtful pondering: wonder with calm reflection (peacefulness).
+plaintive,0,0.2,0,0,0,0,0,0.8,Mournful appeal: sadness with tender longing (tenderness).
+playful,0,0,0,0,0,1,0,0,Play is joyful activation.
+poignant,0,0.3,0.2,0,0,0,0,0.5,Touching sorrow: sadness with tenderness and memory (nostalgia).
+positive,0,0,0,0.3,0,0.7,0,0,Upbeat feeling: joy (joyful activation) with contentment (peacefulness).
+powerful,0,0,0,0,1,0,0,0,Direct match to GEMS power.
+precious,0.2,0.8,0,0,0,0,0,0,Treasured and delicate: tenderness with admiration (wonder).
+prepared,0,0,0,0,1,0,0,0,Ready and in control is GEMS power.
+proud,0,0,0,0,0.7,0.3,0,0,Feeling accomplished and strong (power) with elation (joyful activation).
+provocative,0,0,0,0,0.5,0,0.5,0,Deliberately challenging: boldness (power) and tension in equal parts.
+pure,0,0.4,0,0.6,0,0,0,0,Clean and innocent: calm with gentleness (tenderness).
+quiet,0,0,0,1,0,0,0,0,Stillness is peacefulness.
+quirky,0.3,0,0,0,0,0.7,0,0,Odd and playful: fun (joyful activation) with surprise (wonder).
+rambunctious,0,0,0,0,0.3,0.7,0,0,Unruly high spirits (joyful activation) with rowdy energy (power).
+ramshackle,0,0,0,0,0,0.6,0.4,0,Loose and rickety: carefree fun (joyful activation) with a chaotic edge (tension).
+raucous,0,0,0,0,0.4,0.6,0,0,Loud and rowdy: high spirits (joyful activation) with force (power).
+reassuring,0,0.4,0,0.6,0,0,0,0,Comforting: calm with warmth (tenderness).
+rebellious,0,0,0,0,0.7,0,0.3,0,Defiance of authority: power with conflict (tension).
+reckless,0,0,0,0,0,0.6,0.4,0,Heedless risk: thrill (joyful activation) with danger (tension).
+refined,0.4,0,0,0.6,0,0,0,0,Cultivated elegance: calm with admiration (wonder).
+reflective,0,0,0.5,0.5,0,0,0,0,Thinking back: calm (peacefulness) and nostalgia in equal parts.
+regretful,0,0,0.3,0,0,0,0,0.7,Remorse: sadness with looking back (nostalgia).
+relaxed,0,0,0,1,0,0,0,0,Relaxation is peacefulness.
+reserved,0,0,0,0.8,0,0,0,0.2,Restrained and quiet: calm with some withdrawal (sadness).
+resolute,0,0,0,0,1,0,0,0,Determination is power.
+restrained,0,0,0,0.8,0,0,0.2,0,Held back: calm with contained tension.
+reverent,0.5,0.2,0,0.3,0,0,0,0,Deep respect: awe (wonder) with calm and devotion (tenderness). Transcendence was dropped.
+rollicking,0,0,0,0,0,1,0,0,Boisterous fun is joyful activation.
+romantic,0,0.8,0.2,0,0,0,0,0,Romantic love is tenderness; some wistful longing (nostalgia).
+rousing,0,0,0,0,0.6,0.4,0,0,Stirring: power with excitement (joyful activation).
+rowdy,0,0,0,0,0.4,0.6,0,0,Noisy and rough: high spirits (joyful activation) with force (power).
+rustic,0,0,0.5,0.5,0,0,0,0,Simple country feel: nostalgia and calm (peacefulness) in equal parts.
+sacred,0.6,0,0,0.4,0,0,0,0,Holy: awe (wonder) with serene calm (peacefulness). Transcendence was dropped.
+sad,0,0,0,0,0,0,0,1,Direct match to GEMS sadness.
+sarcastic,0,0,0,0,0,0.4,0.6,0,Mocking: a biting edge (tension) with dark humour (joyful activation).
+sardonic,0,0,0,0,0,0.4,0.6,0,Grimly mocking: an edge (tension) with wry humour (joyful activation).
+satirical,0,0,0,0,0,0.6,0.4,0,Ridicule as critique: humour (joyful activation) with a critical edge (tension).
+savage,0,0,0,0,0.6,0,0.4,0,Brutal ferocity: force (power) with menace (tension).
+scary,0,0,0,0,0,0,1,0,Fear is tension.
+scary music,0,0,0,0,0,0,1,0,Fear is tension. Same row as scary.
+searching,0.5,0,0,0,0,0,0.2,0.3,Seeking: curiosity (wonder) with longing (sadness) and restlessness (tension).
+self-conscious,0,0,0,0,0,0,0.7,0.3,Awkward self-awareness: unease (tension) with deflation (sadness).
+sensual,0,0.8,0,0.2,0,0,0,0,Physical pleasure and closeness: tenderness with relaxed ease (peacefulness).
+sentimental,0,0.4,0.6,0,0,0,0,0,Fond memories (nostalgia) with affection (tenderness).
+serious,0,0,0,0,0,0,0,0,Dropped: describes a sober tone or style not a feeling GEMS covers. All-zero row means skip.
+sexual,0,0.6,0,0,0,0.4,0,0,Sexual energy: intimacy (tenderness) with arousal (joyful activation).
+sexy,0,0.6,0,0,0,0.4,0,0,Allure: intimacy (tenderness) with arousal (joyful activation). Same split as sexual.
+shimmering,0.7,0,0,0.3,0,0,0,0,Glinting light: wonder with calm (peacefulness).
+silly,0,0,0,0,0,1,0,0,Silliness is joyful activation.
+sleazy,0,0,0,0,0,0.5,0.5,0,Seedy and lewd: an unsavoury edge (tension) and cheap thrills (joyful activation) in equal parts.
+slick,0,0,0,0,0.5,0.5,0,0,Smooth polished confidence: power and fun (joyful activation) in equal parts.
+smooth,0,0,0,1,0,0,0,0,Smooth ease is peacefulness.
+snide,0,0,0,0,0,0.3,0.7,0,Sneering contempt: hostility (tension) with mean humour (joyful activation).
+soft,0,0.4,0,0.6,0,0,0,0,Gentle softness: calm with tenderness.
+somber,0,0,0,0,0,0,0,1,Solemn gloom is sadness.
+soothing,0,0.3,0,0.7,0,0,0,0,Calming comfort: peacefulness with tenderness.
+sophisticated,0.5,0,0,0.5,0,0,0,0,Worldly refinement: calm (peacefulness) and admiration (wonder) in equal parts.
+spacey,0.7,0,0,0.3,0,0,0,0,Floating and cosmic: wonder with calm (peacefulness).
+sparkling,0.4,0,0,0,0,0.6,0,0,Bright and glittering: cheer (joyful activation) with wonder.
+sparse,0,0,0,0.6,0,0,0,0.4,Minimal and empty: stillness (peacefulness) with loneliness (sadness).
+spicy,0,0.4,0,0,0,0.6,0,0,Hot and sensual: excitement (joyful activation) with allure (tenderness).
+spiritual,0.6,0,0,0.4,0,0,0,0,Spiritual feeling: awe (wonder) with serenity (peacefulness). Transcendence was dropped.
+spooky,0,0,0,0,0,0.3,0.7,0,Playfully creepy: fear (tension) with fun (joyful activation).
+sprawling,0.6,0,0,0.4,0,0,0,0,Expansive: wonder with unhurried calm (peacefulness).
+sprightly,0,0,0,0,0,1,0,0,Lively and light is joyful activation.
+springlike,0,0,0,0.4,0,0.6,0,0,Fresh spring mood: light joy (joyful activation) with calm (peacefulness).
+stately,0,0,0,0.4,0.6,0,0,0,Majestic dignity: power with calm (peacefulness).
+street-smart,0,0,0,0,0.8,0,0.2,0,Tough savvy confidence is power; some street edge (tension).
+strong,0,0,0,0,1,0,0,0,Strength is power.
+stylish,0,0,0,0,0.4,0.6,0,0,Cool flair: fun (joyful activation) with confidence (power).
+suffocating,0,0,0,0,0,0,0.8,0.2,Oppressive: tension with despair (sadness).
+sugary,0,0.4,0,0,0,0.6,0,0,Overly sweet: cheer (joyful activation) with sentimental warmth (tenderness).
+summery,0,0,0,0.3,0,0.7,0,0,Sunny summer feel: joy (joyful activation) with ease (peacefulness).
+surprised,0.6,0,0,0,0,0,0.4,0,ED surprises are both good and bad: amazement (wonder) with being startled (tension).
+suspenseful,0,0,0,0,0,0,1,0,Suspense is tension.
+swaggering,0,0,0,0,0.8,0.2,0,0,Cocky strut is power; some fun (joyful activation).
+sweet,0,1,0,0,0,0,0,0,Sweetness is tenderness.
+technical,0,0,0,0,0,0,0,0,Dropped: describes instrumental skill not a feeling. All-zero row means skip.
+tender,0,1,0,0,0,0,0,0,Direct match to GEMS tenderness.
+tense,0,0,0,0,0,0,1,0,Direct match to GEMS tension.
+terrified,0,0,0,0,0,0,1,0,Extreme fear is tension.
+theatrical,0.5,0,0,0,0.3,0.2,0,0,Staged spectacle: wonder with power and fun (joyful activation).
+thoughtful,0,0.4,0,0.6,0,0,0,0,Considerate and contemplative: calm (peacefulness) with care (tenderness).
+threatening,0,0,0,0,0.2,0,0.8,0,Threat is tension; some looming force (power).
+thrilling,0.3,0,0,0,0,0.7,0,0,Thrills: excitement (joyful activation) with wonder.
+thuggish,0,0,0,0,0.6,0,0.4,0,Brutish menace: force (power) with threat (tension).
+tragic,0,0,0,0,0,0,0,1,Tragedy is sadness.
+translucent,0.6,0,0,0.4,0,0,0,0,Light and see-through: wonder with calm (peacefulness).
+transparent,0.4,0,0,0.6,0,0,0,0,Clear and open: calm (peacefulness) with lightness (wonder).
+trashy,0,0,0,0,0,0.8,0.2,0,Cheap fun is joyful activation; a seedy edge (tension).
+trippy,0.7,0,0,0,0,0,0.3,0,Psychedelic: wonder with disorientation (tension).
+triumphant,0,0,0,0,0.6,0.4,0,0,Victory: power with elation (joyful activation).
+trusting,0,0.6,0,0.4,0,0,0,0,Closeness to others (tenderness) with security (peacefulness).
+uncompromising,0,0,0,0,0.7,0,0.3,0,Unyielding: power with harshness (tension).
+understated,0,0,0,1,0,0,0,0,Subtle and low-key is peacefulness.
+unsettling,0,0,0,0,0,0,1,0,Unease is tension.
+uplifting,0.4,0,0,0,0,0.6,0,0,Raising spirits: joy (joyful activation) with awe (wonder).
+urgent,0,0,0,0,0.4,0,0.6,0,Pressing need: tension with drive (power).
+virile,0,0,0,0,1,0,0,0,Masculine vigour is power.
+visceral,0,0,0,0,0.6,0,0.4,0,Gut-level rawness: force (power) with intensity (tension).
+volatile,0,0,0,0,0.4,0,0.6,0,Explosive instability: tension with force (power).
+warm,0,0.7,0,0.3,0,0,0,0,Warmth is tenderness; some comfort (peacefulness).
+weary,0,0,0,0.3,0,0,0,0.7,Tired and worn: sadness with low energy (peacefulness).
+whimsical,0.4,0,0,0,0,0.6,0,0,Fanciful play: fun (joyful activation) with wonder.
+wintry,0,0,0.2,0.3,0,0,0,0.5,Cold winter mood: bleakness (sadness) with stillness (peacefulness) and memory (nostalgia).
+wistful,0,0,0.7,0,0,0,0,0.3,Wistful longing: nostalgia with sadness.
+witty,0,0,0,0,0,1,0,0,Clever humour is joyful activation.
+wry,0,0,0,0,0,0.7,0.3,0,Dry mocking humour (joyful activation) with a slight edge (tension).
+yearning,0,0.2,0.5,0,0,0,0,0.3,Longing: nostalgia with sadness and affection (tenderness).
