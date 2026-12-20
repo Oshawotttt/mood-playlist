@@ -1,6 +1,12 @@
 # mood-playlist
 
 **DAP EDA Notebooks:** [proposal/DAP_IEDA_Template.ipynb](proposal/DAP_IEDA_Template.ipynb) (main EDA) [proposal/FAILED_edas.ipynb](proposal/FAILED_edas.ipynb) (failed Last.fm tag fetch) and [proposal/explorations_eda.ipynb](proposal/explorations_eda.ipynb) (coverage of Spotify audio features, AcousticBrainz and the Million Playlist Dataset; needs `kagglehub`). [proposal/acousticbrainz_eda.ipynb](proposal/acousticbrainz_eda.ipynb) explores every AcousticBrainz field for the 1,000-song lyrics sample (needs `pyarrow`).
+## Setup
+
+```sh
+pip install -r requirements.txt
+```
+
 ## Data
 
 ### Bronze
@@ -42,7 +48,7 @@ Run from repo root, after Bronze. Each dataset is cleaned and joined with its ow
 
 Song files, written to `data/interim/lyrics/`.
 
-**Matched lyrics.** Picks one LRCLIB lyrics text per MuSe song: the one most uploads agree on. Adds a `lang` column (`langdetect`, needs `pip install langdetect`). Writes `matched_lyrics_<run>.csv`, named after the input (`muse_all_*.jsonl` gives `matched_lyrics_all.csv`). Takes `--input PATH` (a path or quoted glob, default `data/raw/lrclib/muse_all_*.jsonl`) and `--output PATH`.
+**Matched lyrics.** Picks one LRCLIB lyrics text per MuSe song: the one most uploads agree on. Adds a `lang` column (`langdetect`). Writes `matched_lyrics_<run>.csv`, named after the input (`muse_all_*.jsonl` gives `matched_lyrics_all.csv`). Takes `--input PATH` (a path or quoted glob, default `data/raw/lrclib/muse_all_*.jsonl`) and `--output PATH`.
 
 ```sh
 python scripts/build_matched_lyrics.py                                                 # all data/raw/lrclib/muse_all_*.jsonl files
