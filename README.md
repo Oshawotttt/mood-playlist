@@ -20,12 +20,12 @@ mkdir -p data/raw
 curl -L https://dl.fbaipublicfiles.com/parlai/empatheticdialogues/empatheticdialogues.tar.gz | tar -xz -C data/raw
 ```
 
-**LRCLIB** ([API](https://lrclib.net), no key). Needs MuSe first. Searches LRCLIB for each MuSe song and appends to a file in `data/raw/lrclib/` named by the run: `muse_sample1000.jsonl`, `muse_all.jsonl`, and so on. About 1 song per second; re-runs skip cached songs and retry failed ones.
+**LRCLIB** ([API](https://lrclib.net), no key). Needs cleaned MuSe first: run `python scripts/clean_muse.py` (`--muse PATH`, default `data/raw/muse/muse_v3.csv`; `--output PATH`, default `data/interim/lyrics/muse_clean.csv`), which keeps one row per `spotify_id`. Searches LRCLIB for each cleaned MuSe song and appends to a file in `data/raw/lrclib/` named by the run: `muse_sample1000.jsonl`, `muse_all.jsonl`, and so on. About 1 song per second; re-runs skip cached songs and retry failed ones.
 
 ```sh
-python scripts/fetch_lrclib.py               # first 1,000 MuSe rows -> muse_all_0-1000.jsonl
+python scripts/fetch_lrclib.py               # first 1,000 cleaned MuSe rows -> muse_all_0-1000.jsonl
 python scripts/fetch_lrclib.py --sample 1000 # 1,000-song random sample (seed 42) -> muse_sample1000.jsonl
-python scripts/fetch_lrclib.py --all         # all 90,001 songs
+python scripts/fetch_lrclib.py --all         # all 89,027 cleaned songs
 ```
 
 `--start I --end J` (row positions, end excluded; `--all` is implied when `--sample` is not given). The range is added to the file name, e.g. `muse_all_0-30000.jsonl`:
@@ -42,28 +42,28 @@ Run from repo root, after Bronze. Each dataset is cleaned and joined with its ow
 
 Song files, written to `data/interim/lyrics/`.
 
-**Matched lyrics.** Picks one LRCLIB lyrics text per MuSe song: the one most uploads agree on. Writes `matched_lyrics_<run>.csv`, named after the input (`muse_all_*.jsonl` gives `matched_lyrics_all.csv`). Takes `--input PATH` (a path or quoted glob, default `data/raw/lrclib/muse_all_*.jsonl`) and `--output PATH`.
+**Matched lyrics.** Picks one LRCLIB lyrics text per MuSe song: the one most uploads agree on. Adds a `lang` column (`langdetect`, needs `pip install langdetect`). Writes `matched_lyrics_<run>.csv`, named after the input (`muse_all_*.jsonl` gives `matched_lyrics_all.csv`). Takes `--input PATH` (a path or quoted glob, default `data/raw/lrclib/muse_all_*.jsonl`) and `--output PATH`.
 
 ```sh
 python scripts/build_matched_lyrics.py                                                 # all data/raw/lrclib/muse_all_*.jsonl files
 python scripts/build_matched_lyrics.py --input data/raw/lrclib/muse_all_0-1000.jsonl   # one file
 ```
 
-**Lyrics with MuSe seeds.** Needs matched lyrics first. Keeps songs with lyrics and adds MuSe's artist, track and seeds next to LRCLIB's artist, track and album. Writes `lyrics_with_muse_seeds.csv`. Takes `--lrclib PATH` (default `data/interim/lyrics/matched_lyrics_all.csv`), `--muse PATH` (default `data/raw/muse/muse_v3.csv`) and `--output PATH`.
+**Lyrics with MuSe seeds.** Needs matched lyrics first. Keeps English songs with lyrics and adds MuSe's artist, track and seeds next to LRCLIB's artist, track and album. Writes `lyrics_with_muse_seeds.csv`. Takes `--lrclib PATH` (default `data/interim/lyrics/matched_lyrics_all.csv`), `--muse PATH` (default `data/interim/lyrics/muse_clean.csv`) and `--output PATH`.
 
 ```sh
 python scripts/build_lyrics_with_muse_seeds.py   # defaults
-python scripts/build_lyrics_with_muse_seeds.py --lrclib data/interim/lyrics/matched_lyrics_all_0-1000.csv --muse data/raw/muse/muse_v3.csv --output data/interim/lyrics/lyrics_with_muse_seeds_0-1000.csv
+python scripts/build_lyrics_with_muse_seeds.py --lrclib data/interim/lyrics/matched_lyrics_all_0-1000.csv --muse data/interim/lyrics/muse_clean.csv --output data/interim/lyrics/lyrics_with_muse_seeds_0-1000.csv
 ```
 
 #### Prompt
 
 Prompt files, written to `data/interim/prompt/`.
 
-**ED situations.** Keeps the first utterance of each EmpatheticDialogues conversation. Writes `ed_situations.csv`. Takes no arguments.
+**ED situations.** Keeps the first utterance of each EmpatheticDialogues conversation and cleans the situations. Writes `ed_clean.csv`. Takes no arguments; prints how many rows each step dropped.
 
 ```sh
-python scripts/build_ed_situations.py
+python scripts/clean_ed.py
 ```
 
 ## EDA
