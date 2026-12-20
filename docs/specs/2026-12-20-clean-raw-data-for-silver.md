@@ -64,17 +64,18 @@ Starting branch: `feat/scripts-silver-clean-first`
   - Script `scripts/clean_muse.py` (name: user) with `--muse PATH` (default `data/raw/muse/muse_v3.csv`) and `--output PATH` (default `data/interim/lyrics/muse_clean.csv`); `common.py` gets `MUSE_CLEAN_CSV`; same columns and row order as raw MuSe; rows with no `spotify_id` are never merged (user: ok). Doc delta: script and output path only.
   - Cleaning output is silver, under `data/interim/` (user; docs: docs/ARCHITECTURE.md "Silver (`data/interim/`): cleaned, one row per entity").
 - **Acceptance criteria:**
-  - [ ] Rows sharing one `spotify_id` become one row whose `seeds` are the union of theirs and whose other columns come from the row with the most `number_of_emotion_tags` (`tests/test_clean_muse.py`).
-  - [ ] Tie on `number_of_emotion_tags` keeps the first row in file order (same file).
-  - [ ] Rows with null `spotify_id` all survive unchanged, in raw order (same file).
-  - [ ] `main()` writes `--output`; `load_muse(output)` returns lists in `seeds` (same file).
-  - [ ] `select_songs` reads `MUSE_CLEAN_CSV` and `--start 0 --end 2` returns its first 2 rows (`tests/test_fetch_lrclib.py`).
-  - [ ] On real data: 90,001 − 974 = 89,027 rows and no duplicate non-null `spotify_id` (`python scripts/clean_muse.py`, then a pandas check; skipped if `data/raw/muse/muse_v3.csv` is absent).
-  - [ ] `python -m pytest -q` passes.
+  - [x] Rows sharing one `spotify_id` become one row whose `seeds` are the union of theirs and whose other columns come from the row with the most `number_of_emotion_tags` (`tests/test_clean_muse.py`).
+  - [x] Tie on `number_of_emotion_tags` keeps the first row in file order (same file).
+  - [x] Rows with null `spotify_id` all survive unchanged, in raw order (same file).
+  - [x] `main()` writes `--output`; `load_muse(output)` returns lists in `seeds` (same file).
+  - [x] `select_songs` reads `MUSE_CLEAN_CSV` and `--start 0 --end 2` returns its first 2 rows (`tests/test_fetch_lrclib.py`).
+  - [x] On real data: 90,001 − 974 = 89,027 rows and no duplicate non-null `spotify_id` (`python scripts/clean_muse.py`, then a pandas check; skipped if `data/raw/muse/muse_v3.csv` is absent).
+  - [x] `python -m pytest -q` passes.
 - **Doc deltas:**
   - New ADR `docs/adr/0001-dedupe-muse-before-fetch.md`: MuSe is de-duplicated by `spotify_id` (seeds = union; other columns from the row with the most `number_of_emotion_tags`, tie: first in file order), and the LRCLIB fetch reads cleaned MuSe, so `--start`/`--end` count cleaned row positions.
   - docs/ARCHITECTURE.md, Data layers: `clean_muse.py` and its output under Silver; `fetch_lrclib.py` reads cleaned MuSe. Delete the Status line "MuSe needs de-duplicating…".
   - README.md: run `python scripts/clean_muse.py` before the LRCLIB fetch.
+  - The real-data check is also a pytest test (`test_real_muse_has_one_row_per_spotify_id`, skipped when raw MuSe is absent) that runs `dedupe_muse` in memory, so the full suite re-checks the 89,027 count without writing files. `transient`.
 
 ### S2 — Language of matched lyrics
 
