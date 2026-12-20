@@ -94,21 +94,23 @@ muse["seed_vads"] = muse["seeds"].apply(lambda seeds: [to_vad(s) for s in seeds]
   - The overrides file is committed (user: "commit overrides"); the lexicon is not. `.gitignore` keeps `data/*` ignored and adds `!data/mapping/`, `data/mapping/*`, `!data/mapping/map_vad_overrides.csv`.
   - Lexicon never committed; fixtures hold made-up terms and scores only.
 - **Acceptance criteria:**
-  - [ ] `test_exact` — term in lexicon returns its tuple.
-  - [ ] `test_hyphen_space` — `laid-back` returns the `laid back` tuple.
-  - [ ] `test_override` — override term returns its target's tuple.
-  - [ ] `test_exact_beats_override` — a term in both returns the exact tuple.
-  - [ ] `test_missing_returns_none`.
-  - [ ] `test_override_target_not_in_lexicon_raises` — `ValueError` from `make_vad_mapper`.
-  - [ ] `test_load_lexicon_keeps_null_like_terms` — fixture term `null` loads as `"null"`.
-  - [ ] `test_series_map_and_apply` — `Series.map(mapper)` on emotions and `Series.apply(lambda seeds: [...])` on seed lists give the expected tuples.
-  - [ ] `test_real_overrides_file` — `load_overrides(MAP_VAD_OVERRIDES)` returns exactly the 19 rows in Decisions.
-  - [ ] `git check-ignore data/mapping/map_vad_overrides.csv` exits 1 (not ignored) and `git check-ignore data/mapping/map_vad_lexicon.txt` exits 0 (ignored).
-  - [ ] `python -m pytest tests` passes.
+  - [x] `test_exact` — term in lexicon returns its tuple.
+  - [x] `test_hyphen_space` — `laid-back` returns the `laid back` tuple.
+  - [x] `test_override` — override term returns its target's tuple.
+  - [x] `test_exact_beats_override` — a term in both returns the exact tuple.
+  - [x] `test_missing_returns_none`.
+  - [x] `test_override_target_not_in_lexicon_raises` — `ValueError` from `make_vad_mapper`.
+  - [x] `test_load_lexicon_keeps_null_like_terms` — fixture term `null` loads as `"null"`.
+  - [x] `test_series_map_and_apply` — `Series.map(mapper)` on emotions and `Series.apply(lambda seeds: [...])` on seed lists give the expected tuples.
+  - [x] `test_real_overrides_file` — `load_overrides(MAP_VAD_OVERRIDES)` returns exactly the 19 rows in Decisions.
+  - [x] `git check-ignore data/mapping/map_vad_overrides.csv` exits 1 (not ignored) and `git check-ignore data/mapping/map_vad_lexicon.txt` exits 0 (ignored).
+  - [x] `python -m pytest tests` passes.
 - **Doc deltas:**
   - `README.md`: new **Mapping** section after Silver: download step for the lexicon (download `NRC-VAD-Lexicon-v2.1.zip` from saifmohammad.com, copy `NRC-VAD-Lexicon-v2.1.txt` to `data/mapping/map_vad_lexicon.txt`), the committed overrides file, and the pandas usage above.
   - `docs/ARCHITECTURE.md`: NRC VAD Lexicon v2.1 row in Data sources (non-commercial research use, no redistribution, at `data/mapping/`); `data/mapping/` layer and `map_vad.py` lookup order; no `parts_mean`, no lemmatisation; VAD as a 3-dim alternative/baseline shared space next to the named moods (probably GEMS); scores −1..1; missing terms map to `None`; overrides committed, lexicon not; no per-word lyrics/situation vectors.
   - `tests/fixtures/README.md`: rows for the two `mapping/` fixtures (made-up, not from the real file).
+  - `load_lexicon` reads with `quoting=csv.QUOTE_NONE` as well as `keep_default_na=False`, so a term containing a `"` is read literally instead of starting a quoted field. No doc: the code comment covers the NA case and the quoting is a parsing detail.
+  - Hyphen replacement is `str.replace("-", " ")` on every hyphen, not only the first, so multi-hyphen seeds also reach multi-word lexicon terms. No doc: covered by the lookup order line in ARCHITECTURE.md.
 
 ## Human checks
 
