@@ -162,11 +162,14 @@ muse["seed_gems"] = muse["seeds"].apply(lambda seeds: [to_gems(s) for s in seeds
   - These 16 sound or style seeds get all-zero rows (user: "okay"): circular, complex, crunchy, elaborate, exotic, greasy, hungry, knotty, literate, lyrical, mechanical, messy, narrative, ornate, serious, technical.
   - The S2 executor drafts every seed row with a `reason`; the user reviews them in the S2 human check (user: "yes").
 - **Acceptance criteria:**
-  - [ ] `test_real_table_size`: `load_gems_table(MAP_GEMS)` loads without error and has 301 terms.
-  - [ ] `test_real_table_valid` and `test_real_table_has_ed_emotions` still pass.
-  - [ ] `python -m pytest tests` passes.
+  - [x] `test_real_table_size`: `load_gems_table(MAP_GEMS)` loads without error and has 301 terms.
+  - [x] `test_real_table_valid` and `test_real_table_has_ed_emotions` still pass.
+  - [x] `python -m pytest tests` passes.
 - **Doc deltas:**
   - `docs/ARCHITECTURE.md`: `map_gems.csv` covers all 276 seeds and 32 emotions (301 words), and which seeds are dropped.
+  - No doc needed: rows are sorted alphabetically by `term` across seeds and emotions, so a word is found by eye in one place; the 7 shared words sit among the seeds unchanged.
+  - No doc needed: religious or spiritual seeds (`devotional`, `hymn-like`, `monastic`, `mystical`, `reverent`, `sacred`, `spiritual`) split across wonder, peacefulness and tenderness because transcendence was dropped; each `reason` says so.
+  - No doc needed: near-synonyms reuse an existing split and say so in `reason` (`outraged` as `furious`, `optimistic` as `hopeful`, `scary music` as `scary`, `sexy` as `sexual`).
 
 ## Human checks
 
