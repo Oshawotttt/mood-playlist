@@ -2,8 +2,8 @@
 data/*
 !data/mapping/
 data/mapping/*
-!data/mapping/map_vad_overrides.csv
-!data/mapping/map_gems.csv
+!data/mapping/lookup_vad_overrides.csv
+!data/mapping/lookup_gems.csv
 
 # Python / Jupyter
 __pycache__/

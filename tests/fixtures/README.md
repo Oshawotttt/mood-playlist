@@ -7,8 +7,8 @@ Rebuild with `python tests/fixtures/make_fixtures.py` (needs the real files in `
 | Fixture | Source | Dummied |
 |---|---|---|
 | `raw/lrclib/muse_all_sample.jsonl` | 4 records from `data/raw/lrclib/muse_all_0-1000.jsonl` | `matches[].plainLyrics`. Uploads with the same words (by `word_key`) get the same dummy text, so the vote in `best_match` picks the same upload as on the real data. |
-| `mapping/map_vad_lexicon_sample.txt` | Made up, not from the real NRC VAD file (the lexicon must not be redistributed) | Terms and scores are invented. |
-| `mapping/map_vad_overrides_sample.csv` | Made up | Terms and targets are invented. |
-| `mapping/map_gems_sample.csv` | Made up | Terms and weights are invented. GEMS columns are in a different order from `GEMS_COLS` (tension first) so `test_exact` proves columns are read by name. `glimmery` and `glowish` differ only in `reason`; `humdrum` is the all-zero row. |
+| `mapping/lookup_vad_lexicon_sample.txt` | Made up, not from the real NRC VAD file (the lexicon must not be redistributed) | Terms and scores are invented. |
+| `mapping/lookup_vad_overrides_sample.csv` | Made up | Terms and targets are invented. |
+| `mapping/lookup_gems_sample.csv` | Made up | Terms and weights are invented. GEMS columns are in a different order from `GEMS_COLS` (tension first) so `test_exact` proves columns are read by name. `glimmery` and `glowish` differ only in `reason`; `humdrum` is the all-zero row. |
 
 `interim/` and `processed/` are empty for now.

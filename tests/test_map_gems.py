@@ -6,7 +6,7 @@ import pytest
 import map_gems
 
 FIXTURES = Path(__file__).parent / "fixtures" / "mapping"
-SAMPLE = FIXTURES / "map_gems_sample.csv"
+SAMPLE = FIXTURES / "lookup_gems_sample.csv"
 
 GLIMMERY = (0.5, 0.0, 0.0, 0.3, 0.0, 0.0, 0.2, 0.0)
 
@@ -78,7 +78,7 @@ def test_series_map_and_apply(to_gems):
 
 
 def test_real_table_valid():
-    table = pd.read_csv(map_gems.MAP_GEMS, keep_default_na=False)
+    table = pd.read_csv(map_gems.LOOKUP_GEMS, keep_default_na=False)
     assert set(map_gems.GEMS_COLS) <= set(table.columns)
     assert table["term"].is_unique
     weights = table[map_gems.GEMS_COLS]
@@ -88,11 +88,11 @@ def test_real_table_valid():
 
 
 def test_real_table_has_ed_emotions():
-    table = map_gems.load_gems_table(map_gems.MAP_GEMS)
+    table = map_gems.load_gems_table(map_gems.LOOKUP_GEMS)
     for term, gems in ED_EMOTIONS.items():
         assert table[term] == gems, term
     assert map_gems.make_gems_mapper(table)("disgusted") is None
 
 
 def test_real_table_size():
-    assert len(map_gems.load_gems_table(map_gems.MAP_GEMS)) == 301
+    assert len(map_gems.load_gems_table(map_gems.LOOKUP_GEMS)) == 301

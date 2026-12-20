@@ -16,8 +16,8 @@ song lyrics ──> Song encoder   ──> song vector   (N mood scores, 0–1) 
 
 - **Shared mood space.** The 8 GEMS dimensions (Zentner et al. 2008, transcendence dropped), in `GEMS_COLS` order: wonder, tenderness, nostalgia, peacefulness, power, joyful_activation, tension, sadness. Both encoders output one 0–1 score per mood, in the same order. Prompts and songs therefore line up without any paired prompt–song data, and each result can be explained ("matched on sadness + nostalgia").
 - **Encoder layers (same on both sides).** A frozen sentence transformer (`all-MiniLM-L6-v2`, 384-dim embedding) followed by a small trained MLP head (384 → N, sigmoid). Only the head is trained.
-- **Prompt encoder.** Trained on EmpatheticDialogues situations. Each situation's single emotion label is mapped to GEMS weights through `map_gems.csv`.
-- **Song encoder.** Input is the song's lyrics. Labels are MuSe's seed mood words, mapped to GEMS weights through `map_gems.csv`. All seeds are kept, including sound words such as "crunchy", and results are reported per mood.
+- **Prompt encoder.** Trained on EmpatheticDialogues situations. Each situation's single emotion label is mapped to GEMS weights through `lookup_gems.csv`.
+- **Song encoder.** Input is the song's lyrics. Labels are MuSe's seed mood words, mapped to GEMS weights through `lookup_gems.csv`. All seeds are kept, including sound words such as "crunchy", and results are reported per mood.
 - **Long lyrics.** Split into stanzas, embed each stanza, mean-pool the embeddings. Max-pool is an ablation.
 - **Seed words in lyrics.** Train once with seed words masked in the lyrics and once unmasked, then compare.
 - **Baseline.** Zero-shot: cosine between the lyric embedding and each mood's definition embedding.
@@ -37,7 +37,7 @@ English songs from MuSe that have lyrics. Songs without lyrics, instrumentals an
 | Genius lyrics dump (Kaggle, carlosgdcj) | Fallback lyrics, only if a mood ends up short of songs | not fetched |
 | Music4All (by request) | Second fallback | not requested |
 | EmpatheticDialogues (CC BY-NC) | Prompt encoder training data, ~25k situations, 32 emotions | `data/raw/empatheticdialogues/` |
-| NRC VAD Lexicon v2.1 (non-commercial research use, no redistribution) | Valence/arousal/dominance scores (−1..1) for 54,801 terms incl. multi-word | `data/mapping/map_vad_lexicon.txt` |
+| NRC VAD Lexicon v2.1 (non-commercial research use, no redistribution) | Valence/arousal/dominance scores (−1..1) for 54,801 terms incl. multi-word | `data/mapping/lookup_vad_lexicon.txt` |
 
 `data/` is git-ignored: datasets are downloaded locally (size and licences). Lyrics are copyrighted and are never republished in the repo, report or demo.
 
@@ -61,28 +61,28 @@ Scripts live in [scripts/](../scripts/) and run from the repo root. Shared paths
 - [build_lyrics_with_muse_seeds.py](../scripts/build_lyrics_with_muse_seeds.py) keeps songs with lyrics and adds MuSe's artist, track and seeds. Writes `lyrics/lyrics_with_muse_seeds.csv` (`lastfm_url, muse_artist, muse_track, lrclib_artist, lrclib_track, lrclib_album, lrclib_id, n_matches, n_agree, lyrics, seeds`).
 - [build_ed_situations.py](../scripts/build_ed_situations.py) keeps the first utterance of each EmpatheticDialogues conversation. Writes `prompt/ed_situations.csv` (`split, conv_id, emotion, situation, first_utterance`).
 
-**Mapping (`data/mapping/`)**: lookup tables, files named `map_*`. `map_vad_overrides.csv` and `map_gems.csv` are committed (`.gitignore` ignores the rest of `data/`, including the lexicon).
+**Mapping (`data/mapping/`)**: lookup tables are named `lookup_*` (`lookup_vad_lexicon.txt`, `lookup_vad_overrides.csv`, `lookup_gems.csv`); outputs are named `map_*`. `lookup_vad_overrides.csv` and `lookup_gems.csv` are committed (`.gitignore` ignores the rest of `data/`, including the lexicon).
 
 - [map_vad.py](../scripts/map_vad.py): `load_lexicon`, `load_overrides`, `make_vad_mapper(lexicon, overrides)` returns a function from a seed or emotion to `(valence, arousal, dominance)`, usable in `Series.map` / `Series.apply`. Lookup order, first hit wins: exact, then every hyphen replaced by a space (`laid-back` to `laid back`), then override, else `None`. `make_vad_mapper` raises `ValueError` if an override's `lexicon_term` is not in the lexicon.
-- `map_vad_overrides.csv` (`term, lexicon_term`): 19 hand-written rows, each a seed with no lexicon entry and the lexicon word that stands in for it. `good-natured`, `elegiac` and `motoric` have no row and map to `None`.
+- `lookup_vad_overrides.csv` (`term, lexicon_term`): 19 hand-written rows, each a seed with no lexicon entry and the lexicon word that stands in for it. `good-natured`, `elegiac` and `motoric` have no row and map to `None`.
 - Scores stay on the lexicon's −1..1 scale. VAD is a 3-dim shared space, an alternative/baseline to the named-mood space (probably GEMS).
 - Not done: no `parts_mean` (averaging the parts of a multi-part term gives wrong vectors, e.g. `child`+`like` valence 0.631 vs `childlike` 0.312), no lemmatisation or NLP library (inflected forms go through the overrides), no per-word vectors for lyrics or situation text. No build script or output tables yet; the function only.
-- [map_gems.py](../scripts/map_gems.py): `GEMS_COLS`, `load_gems_table(path=MAP_GEMS)` returns `{term: 8-tuple}` (columns read by name; `reason` is never read; no validation), `make_gems_mapper(table)` returns a function from a seed or emotion to the 8-tuple in `GEMS_COLS` order, usable in `Series.map` / `Series.apply`. Exact lookup only; a missing term or an all-zero row gives `None` (callers skip `None`). Not merged with `make_vad_mapper`: its hyphen and override steps don't apply to an exact-match table. `MAP_GEMS` is in `common.py`.
-- `map_gems.csv` (`term`, the 8 GEMS columns, `reason`): one table for every MuSe seed and every ED emotion, one row per word (the 7 shared words `angry`, `anxious`, `confident`, `lonely`, `nostalgic`, `sad`, `sentimental` have one row; there are no separate tables per source). 301 rows: all 276 seeds and 32 emotions, sorted alphabetically by `term`. Terms are written as in MuSe's `seeds` and ED's `emotion` columns (lowercase, hyphens kept). Weights are hand-picked, each row sums to 1 (all-zero rows excepted), and each row's `reason` explains the split. Emotions with no GEMS counterpart get a soft mix instead of one forced dimension (e.g. `angry` is 0.7 tension, 0.3 power). `reason` is for human review only. Weights are never derived from VAD, which stays a separate baseline so the GEMS vs VAD comparison is independent.
+- [map_gems.py](../scripts/map_gems.py): `GEMS_COLS`, `load_gems_table(path=LOOKUP_GEMS)` returns `{term: 8-tuple}` (columns read by name; `reason` is never read; no validation), `make_gems_mapper(table)` returns a function from a seed or emotion to the 8-tuple in `GEMS_COLS` order, usable in `Series.map` / `Series.apply`. Exact lookup only; a missing term or an all-zero row gives `None` (callers skip `None`). Not merged with `make_vad_mapper`: its hyphen and override steps don't apply to an exact-match table. `LOOKUP_GEMS` is in `common.py`.
+- `lookup_gems.csv` (`term`, the 8 GEMS columns, `reason`): one table for every MuSe seed and every ED emotion, one row per word (the 7 shared words `angry`, `anxious`, `confident`, `lonely`, `nostalgic`, `sad`, `sentimental` have one row; there are no separate tables per source). 301 rows: all 276 seeds and 32 emotions, sorted alphabetically by `term`. Terms are written as in MuSe's `seeds` and ED's `emotion` columns (lowercase, hyphens kept). Weights are hand-picked, each row sums to 1 (all-zero rows excepted), and each row's `reason` explains the split. Emotions with no GEMS counterpart get a soft mix instead of one forced dimension (e.g. `angry` is 0.7 tension, 0.3 power). `reason` is for human review only. Weights are never derived from VAD, which stays a separate baseline so the GEMS vs VAD comparison is independent.
 - Dropped (all-zero rows, map to `None`): `disgusted` (no GEMS counterpart) and 16 sound or style seeds: circular, complex, crunchy, elaborate, exotic, greasy, hungry, knotty, literate, lyrical, mechanical, messy, narrative, ornate, serious, technical. The religious or spiritual seeds (`devotional`, `hymn-like`, `monastic`, `mystical`, `reverent`, `sacred`, `spiritual`) are split across wonder, peacefulness and tenderness because transcendence was dropped. The earlier 16-mood grouping (`data/interim/mood_clusters.csv`) is not used.
 
 ## Status and findings so far
 
 - EDA on a 1,000-song sample: 59% of songs have LRCLIB lyrics and 54% have English lyrics (~49k songs if it holds). A hand check of 50 matches found all 50 correct. Coverage is skewed: ~87% for pop/rock, 44% for electronic, 4% for ambient.
 - 55% of lyrics exceed the encoder's input length, hence stanza pooling.
-- The mood space is fixed as the 8 GEMS dimensions, and all 276 seeds and 32 emotions have hand-picked weights in `map_gems.csv`. Whether each mood has enough songs and situations is still to be checked.
+- The mood space is fixed as the 8 GEMS dimensions, and all 276 seeds and 32 emotions have hand-picked weights in `lookup_gems.csv`. Whether each mood has enough songs and situations is still to be checked.
 - The full-catalogue LRCLIB fetch has started (`muse_all_0-1000.jsonl` so far).
 - MuSe needs de-duplicating: 1,863 rows are the same song under slightly different titles.
 - ED needs cleaning: 21 empty situations, 78 repeated situations with conflicting labels, 4 situations in both train and test.
 
 ## Milestones
 
-1. **Choose the moods.** Done: 8 GEMS dimensions, seeds and emotions mapped in `map_gems.csv`. Remaining: check each mood has enough songs and situations.
+1. **Choose the moods.** Done: 8 GEMS dimensions, seeds and emotions mapped in `lookup_gems.csv`. Remaining: check each mood has enough songs and situations.
 2. **Song encoder.** Fetch lyrics for the whole catalogue, filter to English, and train. It must beat the zero-shot baseline on held-out songs.
 3. **Prompt encoder.** Train on ED situations with the emotions mapped to GEMS weights.
 4. **Shared mood space.** Check that both encoders use the same mood order, and calibrate their score scales.

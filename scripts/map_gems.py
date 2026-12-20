@@ -2,7 +2,7 @@ from collections.abc import Callable
 
 import pandas as pd
 
-from common import MAP_GEMS
+from common import LOOKUP_GEMS
 
 GEMS_COLS = ["wonder", "tenderness", "nostalgia", "peacefulness",
              "power", "joyful_activation", "tension", "sadness"]
@@ -10,7 +10,7 @@ GEMS_COLS = ["wonder", "tenderness", "nostalgia", "peacefulness",
 Gems = tuple[float, float, float, float, float, float, float, float]
 
 
-def load_gems_table(path=MAP_GEMS) -> dict[str, Gems]:
+def load_gems_table(path=LOOKUP_GEMS) -> dict[str, Gems]:
     table = pd.read_csv(path, keep_default_na=False)
     return {term: tuple(float(x) for x in row) for term, row in zip(table["term"], table[GEMS_COLS].itertuples(index=False))}
 

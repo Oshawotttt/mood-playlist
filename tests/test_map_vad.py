@@ -6,8 +6,8 @@ import pytest
 import map_vad
 
 FIXTURES = Path(__file__).parent / "fixtures" / "mapping"
-LEXICON = FIXTURES / "map_vad_lexicon_sample.txt"
-OVERRIDES = FIXTURES / "map_vad_overrides_sample.csv"
+LEXICON = FIXTURES / "lookup_vad_lexicon_sample.txt"
+OVERRIDES = FIXTURES / "lookup_vad_overrides_sample.csv"
 
 SAD = (-0.8, -0.3, -0.4)
 HAPPY = (0.9, 0.5, 0.4)
@@ -65,7 +65,7 @@ def test_series_map_and_apply(to_vad):
 
 
 def test_real_overrides_file():
-    assert map_vad.load_overrides(map_vad.MAP_VAD_OVERRIDES) == {
+    assert map_vad.load_overrides(map_vad.LOOKUP_VAD_OVERRIDES) == {
         "angst-ridden": "angst",
         "child-like": "childlike",
         "hymn-like": "hymn",
