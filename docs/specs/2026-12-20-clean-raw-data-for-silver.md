@@ -91,11 +91,14 @@ Starting branch: `feat/scripts-silver-clean-first`
   - Add a `lang` column to matched_lyrics using `langdetect` with seed=0, treating errors as unknown (user). `transient` except the column itself (doc delta).
   - Language is a step of `build_matched_lyrics.py`, not a separate cleaning script or file. `lang` is the last column of `matched_lyrics_*.csv`: the `langdetect` code with `DetectorFactory.seed = 0`, `unknown` when langdetect raises, empty (NaN) when `has_lyrics` is False (user: ok). `transient`.
 - **Acceptance criteria:**
-  - [ ] `detect_lang` is `en` for an English sentence, `fr` for a French one, same result on repeat calls (`tests/test_build_matched_lyrics.py`).
-  - [ ] `detect_lang` is `unknown` when langdetect raises (same file).
-  - [ ] `main()` output has `lang` as last column; rows with `has_lyrics` False have empty `lang` (same file).
-  - [ ] `python -m pytest -q` passes.
-- **Doc deltas:** docs/ARCHITECTURE.md: add `lang` to the `matched_lyrics` column list.
+  - [x] `detect_lang` is `en` for an English sentence, `fr` for a French one, same result on repeat calls (`tests/test_build_matched_lyrics.py`).
+  - [x] `detect_lang` is `unknown` when langdetect raises (same file).
+  - [x] `main()` output has `lang` as last column; rows with `has_lyrics` False have empty `lang` (same file).
+  - [x] `python -m pytest -q` passes.
+- **Doc deltas:**
+  - docs/ARCHITECTURE.md: add `lang` to the `matched_lyrics` column list.
+  - `lang` is added in `main()` over the built frame, not in `to_row()`, so `to_row()` and its tests keep one job (picking the match); `DetectorFactory.seed = 0` is set once at import. `transient`.
+  - `langdetect` becomes a dependency of `scripts/` (it was only a notebook dependency in README.md). README.md should list it for the scripts. Doc delta: README.
 
 ### S3 — Lyrics with MuSe seeds: cleaned MuSe, English only
 
