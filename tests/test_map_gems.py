@@ -92,3 +92,7 @@ def test_real_table_has_ed_emotions():
     for term, gems in ED_EMOTIONS.items():
         assert table[term] == gems, term
     assert map_gems.make_gems_mapper(table)("disgusted") is None
+
+
+def test_real_table_size():
+    assert len(map_gems.load_gems_table(map_gems.MAP_GEMS)) == 301
