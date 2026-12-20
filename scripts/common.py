@@ -1,4 +1,5 @@
 import ast
+from abc import ABC, abstractmethod
 from pathlib import Path
 
 import pandas as pd
@@ -9,9 +10,9 @@ INTERIM = ROOT / "data" / "interim"
 LYRICS_DIR = INTERIM / "lyrics"
 PROMPT_DIR = INTERIM / "prompt"
 MAPPING = ROOT / "data" / "mapping"
-MAP_VAD_LEXICON = MAPPING / "map_vad_lexicon.txt"
-MAP_VAD_OVERRIDES = MAPPING / "map_vad_overrides.csv"
-MAP_GEMS = MAPPING / "map_gems.csv"
+LOOKUP_VAD_LEXICON = MAPPING / "lookup_vad_lexicon.txt"
+LOOKUP_VAD_OVERRIDES = MAPPING / "lookup_vad_overrides.csv"
+LOOKUP_GEMS = MAPPING / "lookup_gems.csv"
 
 SAMPLE_SIZE = 1000
 SAMPLE_SEED = 42
@@ -29,3 +30,10 @@ def load_muse(path=MUSE_CSV):
 def muse_sample(muse, n=SAMPLE_SIZE):
     return muse.sample(n, random_state=SAMPLE_SEED)
 
+
+class Mapper(ABC):
+    name: str
+    cols: list[str]
+
+    @abstractmethod
+    def to_vector(self, term: str) -> tuple[float, ...] | None: ...

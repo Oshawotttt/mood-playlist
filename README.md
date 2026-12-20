@@ -68,20 +68,20 @@ python scripts/build_ed_situations.py
 
 ### Mapping
 
-Files in `data/mapping/` start with `map_`. `scripts/map_vad.py` maps a MuSe seed or an ED emotion to a `(valence, arousal, dominance)` tuple from the NRC VAD Lexicon v2.1 (scores −1..1). The lexicon is not in the repo (licence: do not redistribute). Download `NRC-VAD-Lexicon-v2.1.zip` from [saifmohammad.com](https://saifmohammad.com/WebPages/nrc-vad.html) and copy `NRC-VAD-Lexicon-v2.1.txt` to `data/mapping/map_vad_lexicon.txt`. The 19 hand-written overrides in `data/mapping/map_vad_overrides.csv` (columns `term, lexicon_term`) are committed. A term with no lexicon entry and no override maps to `None`.
+Lookup tables in `data/mapping/` start with `lookup_`; outputs start with `map_`. `scripts/map_vad.py` maps a MuSe seed or an ED emotion to a `(valence, arousal, dominance)` tuple from the NRC VAD Lexicon v2.1 (scores −1..1). The lexicon is not in the repo (licence: do not redistribute). Download `NRC-VAD-Lexicon-v2.1.zip` from [saifmohammad.com](https://saifmohammad.com/WebPages/nrc-vad.html) and copy `NRC-VAD-Lexicon-v2.1.txt` to `data/mapping/lookup_vad_lexicon.txt`. The 19 hand-written overrides in `data/mapping/lookup_vad_overrides.csv` (columns `term, lexicon_term`) are committed. A term with no lexicon entry and no override maps to `None`.
 
 ```python
-to_vad = make_vad_mapper(load_lexicon(), load_overrides())
-ed["vad"] = ed["emotion"].map(to_vad)
-muse["seed_vads"] = muse["seeds"].apply(lambda seeds: [to_vad(s) for s in seeds])
+vad = VadMapper(load_lexicon(), load_overrides())
+ed["vad"] = ed["emotion"].map(vad.to_vector)
+muse["seed_vads"] = muse["seeds"].apply(lambda seeds: [vad.to_vector(s) for s in seeds])
 ```
 
-`scripts/map_gems.py` maps a seed or an emotion to 8 GEMS weights (wonder, tenderness, nostalgia, peacefulness, power, joyful_activation, tension, sadness; transcendence dropped) from the hand-written `data/mapping/map_gems.csv` (committed). One table holds all 276 MuSe seeds and 32 ED emotions, one row per word; `reason` explains each row and is not read. An all-zero row or a term not in the table maps to `None`.
+`scripts/map_gems.py` maps a seed or an emotion to 8 GEMS weights (wonder, tenderness, nostalgia, peacefulness, power, joyful_activation, tension, sadness; transcendence dropped) from the hand-written `data/mapping/lookup_gems.csv` (committed). One table holds all 276 MuSe seeds and 32 ED emotions, one row per word; `reason` explains each row and is not read. An all-zero row or a term not in the table maps to `None`.
 
 ```python
-to_gems = make_gems_mapper(load_gems_table())
-ed["gems"] = ed["emotion"].map(to_gems)
-muse["seed_gems"] = muse["seeds"].apply(lambda seeds: [to_gems(s) for s in seeds])
+gems = GemsMapper(load_gems_table())
+ed["gems"] = ed["emotion"].map(gems.to_vector)
+muse["seed_gems"] = muse["seeds"].apply(lambda seeds: [gems.to_vector(s) for s in seeds])
 ```
 
 ## EDA

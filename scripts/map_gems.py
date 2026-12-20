@@ -1,8 +1,6 @@
-from collections.abc import Callable
-
 import pandas as pd
 
-from common import MAP_GEMS
+from common import LOOKUP_GEMS, Mapper
 
 GEMS_COLS = ["wonder", "tenderness", "nostalgia", "peacefulness",
              "power", "joyful_activation", "tension", "sadness"]
@@ -10,14 +8,18 @@ GEMS_COLS = ["wonder", "tenderness", "nostalgia", "peacefulness",
 Gems = tuple[float, float, float, float, float, float, float, float]
 
 
-def load_gems_table(path=MAP_GEMS) -> dict[str, Gems]:
+def load_gems_table(path=LOOKUP_GEMS) -> dict[str, Gems]:
     table = pd.read_csv(path, keep_default_na=False)
     return {term: tuple(float(x) for x in row) for term, row in zip(table["term"], table[GEMS_COLS].itertuples(index=False))}
 
 
-def make_gems_mapper(table) -> Callable[[str], Gems | None]:
-    def to_gems(term: str) -> Gems | None:
-        gems = table.get(term)
-        return gems if gems and any(gems) else None
+class GemsMapper(Mapper):
+    name = "gems"
+    cols = GEMS_COLS
 
-    return to_gems
+    def __init__(self, table: dict[str, Gems]):
+        self.table = table
+
+    def to_vector(self, term: str) -> Gems | None:
+        gems = self.table.get(term)
+        return gems if gems and any(gems) else None

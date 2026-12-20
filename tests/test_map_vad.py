@@ -6,8 +6,8 @@ import pytest
 import map_vad
 
 FIXTURES = Path(__file__).parent / "fixtures" / "mapping"
-LEXICON = FIXTURES / "map_vad_lexicon_sample.txt"
-OVERRIDES = FIXTURES / "map_vad_overrides_sample.csv"
+LEXICON = FIXTURES / "lookup_vad_lexicon_sample.txt"
+OVERRIDES = FIXTURES / "lookup_vad_overrides_sample.csv"
 
 SAD = (-0.8, -0.3, -0.4)
 HAPPY = (0.9, 0.5, 0.4)
@@ -17,33 +17,38 @@ SPACE = (0.1, -0.1, 0.0)
 
 
 @pytest.fixture
-def to_vad():
-    return map_vad.make_vad_mapper(map_vad.load_lexicon(LEXICON), map_vad.load_overrides(OVERRIDES))
+def mapper():
+    return map_vad.VadMapper(map_vad.load_lexicon(LEXICON), map_vad.load_overrides(OVERRIDES))
 
 
-def test_exact(to_vad):
-    assert to_vad("sad") == SAD
+def test_exact(mapper):
+    assert mapper.to_vector("sad") == SAD
 
 
-def test_hyphen_space(to_vad):
-    assert to_vad("laid-back") == LAID_BACK
+def test_hyphen_space(mapper):
+    assert mapper.to_vector("laid-back") == LAID_BACK
 
 
-def test_override(to_vad):
-    assert to_vad("spacey") == SPACE
+def test_override(mapper):
+    assert mapper.to_vector("spacey") == SPACE
 
 
-def test_exact_beats_override(to_vad):
-    assert to_vad("driving") == DRIVING
+def test_exact_beats_override(mapper):
+    assert mapper.to_vector("driving") == DRIVING
 
 
-def test_missing_returns_none(to_vad):
-    assert to_vad("elegiac") is None
+def test_missing_returns_none(mapper):
+    assert mapper.to_vector("elegiac") is None
+
+
+def test_name_and_cols():
+    assert map_vad.VadMapper.name == "vad"
+    assert map_vad.VadMapper.cols == map_vad.VAD_COLS
 
 
 def test_override_target_not_in_lexicon_raises():
     with pytest.raises(ValueError):
-        map_vad.make_vad_mapper(map_vad.load_lexicon(LEXICON), {"motoric": "motor"})
+        map_vad.VadMapper(map_vad.load_lexicon(LEXICON), {"motoric": "motor"})
 
 
 def test_load_lexicon_keeps_null_like_terms():
@@ -56,16 +61,16 @@ def test_load_lexicon_reads_multi_word_terms():
     assert map_vad.load_lexicon(LEXICON)["laid back"] == LAID_BACK
 
 
-def test_series_map_and_apply(to_vad):
+def test_series_map_and_apply(mapper):
     ed = pd.DataFrame({"emotion": ["sad", "happy", "elegiac"]})
     muse = pd.DataFrame({"seeds": [["laid-back", "spacey"], ["driving"]]})
 
-    assert ed["emotion"].map(to_vad).tolist() == [SAD, HAPPY, None]
-    assert muse["seeds"].apply(lambda seeds: [to_vad(s) for s in seeds]).tolist() == [[LAID_BACK, SPACE], [DRIVING]]
+    assert ed["emotion"].map(mapper.to_vector).tolist() == [SAD, HAPPY, None]
+    assert muse["seeds"].apply(lambda seeds: [mapper.to_vector(s) for s in seeds]).tolist() == [[LAID_BACK, SPACE], [DRIVING]]
 
 
 def test_real_overrides_file():
-    assert map_vad.load_overrides(map_vad.MAP_VAD_OVERRIDES) == {
+    assert map_vad.load_overrides(map_vad.LOOKUP_VAD_OVERRIDES) == {
         "angst-ridden": "angst",
         "child-like": "childlike",
         "hymn-like": "hymn",
