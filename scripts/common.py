@@ -6,6 +6,8 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
 INTERIM = ROOT / "data" / "interim"
+LYRICS_DIR = INTERIM / "lyrics"
+PROMPT_DIR = INTERIM / "prompt"
 
 SAMPLE_SIZE = 1000
 SAMPLE_SEED = 42

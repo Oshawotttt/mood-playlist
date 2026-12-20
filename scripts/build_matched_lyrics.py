@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from common import INTERIM
+from common import LYRICS_DIR
 from fetch_lrclib import LRCLIB_DIR
 
 
@@ -61,7 +61,7 @@ def default_output(input_glob):
     """muse_all_0-1000.jsonl -> matched_lyrics_all_0-1000.csv; wildcards are dropped, so muse_all_*.jsonl -> matched_lyrics_all.csv."""
     run = Path(input_glob).stem.removeprefix("muse_")
     run = re.sub(r"[*?]", "", run).strip("_-")
-    return INTERIM / f"matched_lyrics_{run}.csv"
+    return LYRICS_DIR / f"matched_lyrics_{run}.csv"
 
 
 def parse_args():

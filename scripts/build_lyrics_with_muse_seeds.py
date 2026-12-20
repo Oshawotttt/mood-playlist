@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from common import INTERIM, MUSE_CSV, load_muse
+from common import LYRICS_DIR, MUSE_CSV, load_muse
 
 COLUMNS = ["lastfm_url", "muse_artist", "muse_track", "lrclib_artist", "lrclib_track", "lrclib_album",
            "lrclib_id", "n_matches", "n_agree", "lyrics", "seeds"]
@@ -27,10 +27,10 @@ def combine(matched, muse):
 
 def parse_args():
     parser = argparse.ArgumentParser(description="Join LRCLIB lyrics with MuSe names and seeds.")
-    parser.add_argument("--lrclib", type=Path, default=INTERIM / "matched_lyrics_all.csv",
+    parser.add_argument("--lrclib", type=Path, default=LYRICS_DIR / "matched_lyrics_all.csv",
                         help="output of build_matched_lyrics.py")
     parser.add_argument("--muse", type=Path, default=MUSE_CSV, help="MuSe CSV")
-    parser.add_argument("--output", type=Path, default=INTERIM / "lyrics_with_muse_seeds.csv")
+    parser.add_argument("--output", type=Path, default=LYRICS_DIR / "lyrics_with_muse_seeds.csv")
     return parser.parse_args()
 
 

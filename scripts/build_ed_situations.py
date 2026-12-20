@@ -2,7 +2,7 @@ import csv
 
 import pandas as pd
 
-from common import INTERIM, RAW
+from common import PROMPT_DIR, RAW
 
 ED_COLS = ["conv_id", "utterance_idx", "context", "prompt", "speaker_idx", "utterance", "selfeval", "tags"]
 ED_SPLITS = ["train", "valid", "test"]
@@ -32,8 +32,8 @@ def load_ed_situations(utt=None):
 
 def main():
     ed = load_ed_situations()
-    INTERIM.mkdir(parents=True, exist_ok=True)
-    out = INTERIM / "ed_situations.csv"
+    PROMPT_DIR.mkdir(parents=True, exist_ok=True)
+    out = PROMPT_DIR / "ed_situations.csv"
     ed.to_csv(out, index=False)
     print(f"wrote {len(ed):,} situations to {out}")
 

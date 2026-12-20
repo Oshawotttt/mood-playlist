@@ -32,7 +32,7 @@ def dirs(tmp_path, monkeypatch):
     raw, interim = tmp_path / "lrclib", tmp_path / "interim"
     raw.mkdir()
     monkeypatch.setattr(bml, "LRCLIB_DIR", raw)
-    monkeypatch.setattr(bml, "INTERIM", interim)
+    monkeypatch.setattr(bml, "LYRICS_DIR", interim)
     return raw, interim
 
 
