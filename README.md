@@ -95,11 +95,11 @@ muse["seed_gems"] = muse["seeds"].apply(lambda seeds: [gems.to_vector(s) for s i
 `label_lyrics.py` and `label_prompts.py` write the silver data with a VAD or GEMS label. Both take `--mapper vad|gems` (required), `--input PATH` and `--output PATH`. The default output is `data/mapping/map_<mapper>_<input stem>.csv` (git-ignored). A GEMS run needs no lexicon.
 
 - `label_lyrics.py`: input defaults to `data/interim/lyrics/lyrics_with_muse_seeds.csv`. Each song is labelled with the mean of its seeds' vectors, skipping unmapped seeds. Output columns: `lastfm_url, lyrics, seeds, n_seeds, n_seeds_mapped` + the mapper's columns. Songs with no mapped seed are dropped and the count is printed.
-- `label_prompts.py`: input defaults to `data/interim/prompt/ed_situations.csv`. Each situation is labelled with its emotion's vector. Output columns: `split, conv_id, emotion, situation` + the mapper's columns. Situations whose emotion maps to `None` are dropped and the count is printed.
+- `label_prompts.py`: input defaults to `data/interim/prompt/ed_clean.csv`. Each situation is labelled with its emotion's vector. Output columns: `split, conv_id, emotion, situation` + the mapper's columns. Situations whose emotion maps to `None` are dropped and the count is printed.
 
 ```sh
 python scripts/label_lyrics.py --mapper gems    # data/mapping/map_gems_lyrics_with_muse_seeds.csv
-python scripts/label_prompts.py --mapper vad    # data/mapping/map_vad_ed_situations.csv
+python scripts/label_prompts.py --mapper vad    # data/mapping/map_vad_ed_clean.csv
 ```
 
 ## EDA
