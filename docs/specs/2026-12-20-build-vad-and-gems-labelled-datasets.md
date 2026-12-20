@@ -140,10 +140,11 @@ def label_prompts(ed: pd.DataFrame, mapper: Mapper) -> pd.DataFrame
   - `make_vad_mapper` and `make_gems_mapper` are removed, not kept beside the classes (user: "okay"). Doc delta.
   - No `load()` classmethod and no registry: label scripts construct the mapper in an `if` on `--mapper` (user: "yes to if statement for the mapper args"). Doc delta.
 - **Acceptance criteria:**
-  - [ ] Every existing case in `tests/test_map_vad.py` and `tests/test_map_gems.py` passes with the same inputs and expected outputs, called through `to_vector` instead of the returned function.
-  - [ ] `VadMapper.name == "vad"`, `VadMapper.cols == VAD_COLS`, `GemsMapper.name == "gems"`, `GemsMapper.cols == GEMS_COLS` (tests in the two files).
-  - [ ] `Mapper()` raises `TypeError` (abstract) (`tests/test_map_gems.py`).
+  - [x] Every existing case in `tests/test_map_vad.py` and `tests/test_map_gems.py` passes with the same inputs and expected outputs, called through `to_vector` instead of the returned function.
+  - [x] `VadMapper.name == "vad"`, `VadMapper.cols == VAD_COLS`, `GemsMapper.name == "gems"`, `GemsMapper.cols == GEMS_COLS` (tests in the two files).
+  - [x] `Mapper()` raises `TypeError` (abstract) (`tests/test_map_gems.py`).
 - **Doc deltas:** ARCHITECTURE.md Mapping layer and README.md usage examples: `VadMapper` / `GemsMapper` replace `make_vad_mapper` / `make_gems_mapper`; both subclass `common.Mapper` (`name`, `cols`, `to_vector`) and take loaded tables, not paths.
+  - Mappers keep their tables as instance attributes (`VadMapper.lexicon`, `VadMapper.overrides`, `GemsMapper.table`) and `name`/`cols` as class attributes, so `VadMapper.name` works without an instance as the criteria require. Docs updated in S2 because the removed `make_*_mapper` names were in README and ARCHITECTURE examples.
 
 ### S3: `label_lyrics.py`
 
