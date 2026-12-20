@@ -132,19 +132,20 @@ muse["seed_gems"] = muse["seeds"].apply(lambda seeds: [to_gems(s) for s in seeds
     trusting,0,0.6,0,0.4,0,0,0,0,Closeness to others (tenderness) with security (peacefulness).
     ```
 - **Acceptance criteria:**
-  - [ ] `test_exact`: a fixture term returns its 8-tuple in `GEMS_COLS` order.
-  - [ ] `test_missing_returns_none`.
-  - [ ] `test_all_zero_row_returns_none`.
-  - [ ] `test_reason_not_read`: two fixture rows that differ only in `reason` load to equal tuples, and no tuple holds 9 values.
-  - [ ] `test_real_table_valid`: reads `MAP_GEMS` with pandas directly (not through the loader, which would hide duplicates) and checks unique `term`, all 8 `GEMS_COLS` present, every weight in 0..1, every row sum 0 or 1 (tolerance 1e-6).
-  - [ ] `test_series_map_and_apply`: `Series.map(mapper)` and `Series.apply(lambda seeds: [...])` give the expected tuples.
-  - [ ] `test_real_table_has_ed_emotions`: `load_gems_table(MAP_GEMS)` contains the 32 ED terms in Decisions with their weights, and `disgusted` maps to `None`.
-  - [ ] `git check-ignore data/mapping/map_gems.csv` exits 1 (not ignored).
-  - [ ] `python -m pytest tests` passes.
+  - [x] `test_exact`: a fixture term returns its 8-tuple in `GEMS_COLS` order.
+  - [x] `test_missing_returns_none`.
+  - [x] `test_all_zero_row_returns_none`.
+  - [x] `test_reason_not_read`: two fixture rows that differ only in `reason` load to equal tuples, and no tuple holds 9 values.
+  - [x] `test_real_table_valid`: reads `MAP_GEMS` with pandas directly (not through the loader, which would hide duplicates) and checks unique `term`, all 8 `GEMS_COLS` present, every weight in 0..1, every row sum 0 or 1 (tolerance 1e-6).
+  - [x] `test_series_map_and_apply`: `Series.map(mapper)` and `Series.apply(lambda seeds: [...])` give the expected tuples.
+  - [x] `test_real_table_has_ed_emotions`: `load_gems_table(MAP_GEMS)` contains the 32 ED terms in Decisions with their weights, and `disgusted` maps to `None`.
+  - [x] `git check-ignore data/mapping/map_gems.csv` exits 1 (not ignored).
+  - [x] `python -m pytest tests` passes.
 - **Doc deltas:**
   - `docs/ARCHITECTURE.md`: the shared mood space is the 8 GEMS dimensions in `GEMS_COLS` order (transcendence dropped; this replaces "about 10 named moods" and the 16-mood grouping in Status). `map_gems.py` and `map_gems.csv`: one table for MuSe seeds and ED emotions, one row per word, format `term`, 8 weights, `reason` (not read by the loader); rows sum to 1; an all-zero row means dropped. Emotions with no GEMS counterpart get hand-picked soft mixes. GEMS weights are never derived from VAD, which stays a separate baseline. Not merged with `make_vad_mapper`.
   - `README.md`: Mapping section: the GEMS table and the pandas usage above.
-  - `tests/fixtures/README.md`: row for `mapping/map_gems_sample.csv` (made up).
+  - `tests/fixtures/README.md`: row for `mapping/map_gems_sample.csv` (made up). Its GEMS columns are in a different order from `GEMS_COLS` (tension first) so `test_exact` proves the loader reads columns by name; `glimmery` and `glowish` differ only in `reason`; `humdrum` is the all-zero row.
+  - No doc needed: `test_real_table_has_ed_emotions` holds the 32 expected tuples as a literal copied from the spec's CSV block, so a changed weight in `map_gems.csv` fails the test until both are updated on purpose.
 
 ### S2: MuSe seed rows
 
