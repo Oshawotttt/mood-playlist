@@ -20,8 +20,8 @@ def label_prompts(ed: pd.DataFrame, mapper: Mapper) -> pd.DataFrame:
 def parse_args():
     parser = argparse.ArgumentParser(description="Label each ED situation with its emotion's vector.")
     parser.add_argument("--mapper", choices=["vad", "gems"], required=True)
-    parser.add_argument("--input", type=Path, default=PROMPT_DIR / "ed_situations.csv",
-                        help="output of build_ed_situations.py")
+    parser.add_argument("--input", type=Path, default=PROMPT_DIR / "ed_clean.csv",
+                        help="output of clean_ed.py")
     parser.add_argument("--output", type=Path, help="default: data/mapping/map_<mapper>_<input stem>.csv")
     return parser.parse_args()
 

@@ -54,6 +54,17 @@ def test_to_row_has_lyrics(rec, expected):
     assert bml.to_row(rec)["has_lyrics"] is expected
 
 
+def test_detect_lang_names_english_and_french_the_same_way_each_call():
+    english = "I walked down the empty street tonight and thought about everything we used to say to each other."
+    french = "Je marchais dans la rue vide ce soir et je pensais à tout ce que nous nous disions autrefois."
+    assert [bml.detect_lang(english) for _ in range(5)] == ["en"] * 5
+    assert [bml.detect_lang(french) for _ in range(5)] == ["fr"] * 5
+
+
+def test_detect_lang_is_unknown_when_langdetect_raises():
+    assert bml.detect_lang("123") == "unknown"
+
+
 def test_word_key_ignores_case_punctuation_and_layout():
     assert bml.word_key("Hello,\n  WORLD!") == bml.word_key("hello world")
 
@@ -121,14 +132,15 @@ def test_main_writes_csv_and_skips_errors(dirs, monkeypatch):
 
     out = pd.read_csv(interim / "matched_lyrics_all_0-4.csv", dtype={"lrclib_id": "Int64"})
     assert out.columns.tolist() == ["lastfm_url", "artist_name", "track_name", "album_name", "has_lyrics", "n_matches",
-                                   "n_agree", "lrclib_id", "lyrics"]
+                                   "n_agree", "lrclib_id", "lyrics", "lang"]
     assert out["lastfm_url"].tolist() == [r["lastfm_url"] for r in (VOTE, SINGLE, NO_HIT, NO_MATCH)]
     assert out["has_lyrics"].tolist() == [True, True, False, False]
     assert out["n_matches"].tolist() == [20, 1, 0, 0]
     assert out["n_agree"].tolist() == [19, 1, 0, 0]
     assert out.loc[0, "lrclib_id"] == 31738
     assert out.loc[1, "lyrics"] == SINGLE["matches"][0]["plainLyrics"].strip()
-    assert out.loc[2:, ["artist_name", "track_name", "album_name", "lrclib_id", "lyrics"]].isna().all().all()
+    assert out.loc[2:, ["artist_name", "track_name", "album_name", "lrclib_id", "lyrics", "lang"]].isna().all().all()
+    assert out.loc[:1, "lang"].notna().all()
 
 
 @pytest.mark.skipif(not REAL_BRONZE.exists(), reason="real bronze file not fetched")

@@ -6,7 +6,7 @@ import pytest
 import label_prompts
 from common import Mapper
 
-SAMPLE = Path(__file__).parent / "fixtures" / "interim" / "prompt" / "ed_situations_sample.csv"
+SAMPLE = Path(__file__).parent / "fixtures" / "interim" / "prompt" / "ed_clean_sample.csv"
 BASE_COLS = ["split", "conv_id", "emotion", "situation"]
 
 
@@ -54,7 +54,7 @@ def test_main_default_output_named_after_input(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr("sys.argv", ["label_prompts.py", "--mapper", "gems", "--input", str(SAMPLE)])
     label_prompts.main()
 
-    out = pd.read_csv(tmp_path / "map_gems_ed_situations_sample.csv")
+    out = pd.read_csv(tmp_path / "map_gems_ed_clean_sample.csv")
     assert out["emotion"].tolist() == ["sad", "afraid", "joyful"]
     assert out[["sadness", "tension", "joyful_activation"]].values.tolist() == [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0],
                                                                                [0.0, 0.0, 1.0]]
