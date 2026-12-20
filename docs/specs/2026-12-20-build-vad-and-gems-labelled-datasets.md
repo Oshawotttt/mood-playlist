@@ -166,12 +166,16 @@ def label_prompts(ed: pd.DataFrame, mapper: Mapper) -> pd.DataFrame
   - Label columns are spread out by name (`mapper.cols`, one float column per dimension), not stored as one tuple column (user: "okay"). Doc delta.
   - Output columns: lyrics `lastfm_url, lyrics, seeds, n_seeds, n_seeds_mapped` + `mapper.cols`; prompt `split, conv_id, emotion, situation` + `mapper.cols` (user: "okay"). Doc delta.
 - **Acceptance criteria:**
-  - [ ] `mean_vector([(0, 1), None, (1, 0)]) == (0.5, 0.5)`; `mean_vector([None])` and `mean_vector([])` are `None` (`tests/test_label_lyrics.py`).
-  - [ ] A song with seeds `[a, b, unmapped]` gets the mean of `a` and `b`, `n_seeds == 3`, `n_seeds_mapped == 2` (`tests/test_label_lyrics.py`).
-  - [ ] A song whose seeds are all unmapped is absent from the output (`tests/test_label_lyrics.py`).
-  - [ ] Output columns equal the decided list in order, for both a VAD and a GEMS fixture mapper (`tests/test_label_lyrics.py`).
-  - [ ] `main --mapper gems --input <dir>/lyrics_with_muse_seeds_sample.csv` with the default output dir patched to `tmp_path` writes `map_gems_lyrics_with_muse_seeds_sample.csv`; with `--output <tmp_path>/x.csv` it writes `x.csv` (`tests/test_label_lyrics.py`).
+  - [x] `mean_vector([(0, 1), None, (1, 0)]) == (0.5, 0.5)`; `mean_vector([None])` and `mean_vector([])` are `None` (`tests/test_label_lyrics.py`).
+  - [x] A song with seeds `[a, b, unmapped]` gets the mean of `a` and `b`, `n_seeds == 3`, `n_seeds_mapped == 2` (`tests/test_label_lyrics.py`).
+  - [x] A song whose seeds are all unmapped is absent from the output (`tests/test_label_lyrics.py`).
+  - [x] Output columns equal the decided list in order, for both a VAD and a GEMS fixture mapper (`tests/test_label_lyrics.py`).
+  - [x] `main --mapper gems --input <dir>/lyrics_with_muse_seeds_sample.csv` with the default output dir patched to `tmp_path` writes `map_gems_lyrics_with_muse_seeds_sample.csv`; with `--output <tmp_path>/x.csv` it writes `x.csv` (`tests/test_label_lyrics.py`).
 - **Doc deltas:** README.md: how to run `label_lyrics.py`, inputs, outputs. ARCHITECTURE.md Mapping layer: `map_<mapper>_<input stem>.csv` outputs in `data/mapping/` (git-ignored), columns, mean-of-seeds rule, drop rule, no ED/MuSe cleaning here.
+  - `n_seeds` is the length of the seeds list as given (repeats counted); `n_seeds_mapped` counts seeds whose vector is not `None`. No doc beyond the column list.
+  - The `seeds` column is written back as the list's Python repr, the same format `lyrics_with_muse_seeds.csv` uses, so `ast.literal_eval` reads it back. ARCHITECTURE.md columns line.
+  - The default output path is built in `main` from the module global `MAPPING`, so tests patch `label_lyrics.MAPPING`. No doc needed (test detail).
+  - The test fixture seeds are real `lookup_gems.csv` terms, so `main --mapper gems` runs on the committed table without patching the loader. Documented in `tests/fixtures/README.md`.
 
 ### S4: `label_prompts.py`
 
