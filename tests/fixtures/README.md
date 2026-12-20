@@ -1,0 +1,11 @@
+# Test fixtures
+
+Small copies of real files from `data/`, laid out the same way (`raw/`, `interim/`, `processed/`). Song text is copyrighted and `data/` is not committed, so lyrics are replaced with dummy text. Every other field is copied unchanged.
+
+Rebuild with `python tests/fixtures/make_fixtures.py` (needs the real files in `data/`).
+
+| Fixture | Source | Dummied |
+|---|---|---|
+| `raw/lrclib/muse_all_sample.jsonl` | 4 records from `data/raw/lrclib/muse_all_0-1000.jsonl` | `matches[].plainLyrics`. Uploads with the same words (by `word_key`) get the same dummy text, so the vote in `best_match` picks the same upload as on the real data. |
+
+`interim/` and `processed/` are empty for now.
