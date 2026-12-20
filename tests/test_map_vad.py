@@ -62,3 +62,27 @@ def test_series_map_and_apply(to_vad):
 
     assert ed["emotion"].map(to_vad).tolist() == [SAD, HAPPY, None]
     assert muse["seeds"].apply(lambda seeds: [to_vad(s) for s in seeds]).tolist() == [[LAID_BACK, SPACE], [DRIVING]]
+
+
+def test_real_overrides_file():
+    assert map_vad.load_overrides(map_vad.MAP_VAD_OVERRIDES) == {
+        "angst-ridden": "angst",
+        "child-like": "childlike",
+        "hymn-like": "hymn",
+        "scary music": "scary",
+        "consoling": "console",
+        "driving": "drive",
+        "flowing": "flow",
+        "marching": "march",
+        "swaggering": "swagger",
+        "freewheeling": "freewheel",
+        "funereal": "funeral",
+        "spacey": "space",
+        "trippy": "trip",
+        "summery": "summer",
+        "springlike": "spring",
+        "sprawling": "sprawl",
+        "understated": "understate",
+        "unsettling": "unsettle",
+        "anticipating": "anticipation",
+    }
