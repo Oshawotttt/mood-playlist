@@ -12,13 +12,13 @@ Vad = tuple[float, float, float]
 
 def load_lexicon(path=MAP_VAD_LEXICON) -> dict[str, Vad]:
     # keep_default_na=False: the lexicon has real terms such as "null" and "nan".
-    lex = pd.read_csv(path, sep="\t", keep_default_na=False, quoting=csv.QUOTE_NONE)
-    return {term: tuple(float(x) for x in row) for term, row in zip(lex["term"], lex[VAD_COLS].itertuples(index=False))}
+    table = pd.read_csv(path, sep="\t", keep_default_na=False, quoting=csv.QUOTE_NONE)
+    return {term: tuple(float(x) for x in row) for term, row in zip(table["term"], table[VAD_COLS].itertuples(index=False))}
 
 
 def load_overrides(path=MAP_VAD_OVERRIDES) -> dict[str, str]:
-    over = pd.read_csv(path, keep_default_na=False)
-    return dict(zip(over["term"], over["lexicon_term"]))
+    table = pd.read_csv(path, keep_default_na=False)
+    return dict(zip(table["term"], table["lexicon_term"]))
 
 
 def make_vad_mapper(lexicon, overrides=None) -> Callable[[str], Vad | None]:
