@@ -3,7 +3,7 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-import vad_mapper
+import mapper_vad
 
 FIXTURES = Path(__file__).parent / "fixtures" / "mapping"
 LEXICON = FIXTURES / "lookup_vad_lexicon_sample.txt"
@@ -18,7 +18,7 @@ SPACE = (0.1, -0.1, 0.0)
 
 @pytest.fixture
 def mapper():
-    return vad_mapper.VadMapper(vad_mapper.load_lexicon(LEXICON), vad_mapper.load_overrides(OVERRIDES))
+    return mapper_vad.VadMapper(mapper_vad.load_lexicon(LEXICON), mapper_vad.load_overrides(OVERRIDES))
 
 
 def test_exact(mapper):
@@ -42,23 +42,23 @@ def test_missing_returns_none(mapper):
 
 
 def test_name_and_cols():
-    assert vad_mapper.VadMapper.name == "vad"
-    assert vad_mapper.VadMapper.cols == vad_mapper.VAD_COLS
+    assert mapper_vad.VadMapper.name == "vad"
+    assert mapper_vad.VadMapper.cols == mapper_vad.VAD_COLS
 
 
 def test_override_target_not_in_lexicon_raises():
     with pytest.raises(ValueError):
-        vad_mapper.VadMapper(vad_mapper.load_lexicon(LEXICON), {"motoric": "motor"})
+        mapper_vad.VadMapper(mapper_vad.load_lexicon(LEXICON), {"motoric": "motor"})
 
 
 def test_load_lexicon_keeps_null_like_terms():
-    lexicon = vad_mapper.load_lexicon(LEXICON)
+    lexicon = mapper_vad.load_lexicon(LEXICON)
     assert lexicon["null"] == (-0.1, -0.2, -0.3)
     assert all(isinstance(term, str) for term in lexicon)
 
 
 def test_load_lexicon_reads_multi_word_terms():
-    assert vad_mapper.load_lexicon(LEXICON)["laid back"] == LAID_BACK
+    assert mapper_vad.load_lexicon(LEXICON)["laid back"] == LAID_BACK
 
 
 def test_series_map_and_apply(mapper):
@@ -70,7 +70,7 @@ def test_series_map_and_apply(mapper):
 
 
 def test_real_overrides_file():
-    assert vad_mapper.load_overrides(vad_mapper.LOOKUP_VAD_OVERRIDES) == {
+    assert mapper_vad.load_overrides(mapper_vad.LOOKUP_VAD_OVERRIDES) == {
         "angst-ridden": "angst",
         "child-like": "childlike",
         "hymn-like": "hymn",

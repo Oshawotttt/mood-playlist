@@ -1,6 +1,6 @@
 from common import Mapper
-from gems_mapper import GemsMapper, load_gems_table
-from vad_mapper import VadMapper, load_lexicon, load_overrides
+from mapper_gems import GemsMapper, load_gems_table
+from mapper_vad import VadMapper, load_lexicon, load_overrides
 
 MAPPERS = {
     "vad": lambda: VadMapper(load_lexicon(), load_overrides()),

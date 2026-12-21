@@ -3,7 +3,7 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-import gems_mapper
+import mapper_gems
 from common import Mapper
 
 FIXTURES = Path(__file__).parent / "fixtures" / "mapping"
@@ -49,7 +49,7 @@ ED_EMOTIONS = {
 
 @pytest.fixture
 def mapper():
-    return gems_mapper.GemsMapper(gems_mapper.load_gems_table(SAMPLE))
+    return mapper_gems.GemsMapper(mapper_gems.load_gems_table(SAMPLE))
 
 
 def test_exact(mapper):
@@ -65,8 +65,8 @@ def test_all_zero_row_returns_none(mapper):
 
 
 def test_name_and_cols():
-    assert gems_mapper.GemsMapper.name == "gems"
-    assert gems_mapper.GemsMapper.cols == gems_mapper.GEMS_COLS
+    assert mapper_gems.GemsMapper.name == "gems"
+    assert mapper_gems.GemsMapper.cols == mapper_gems.GEMS_COLS
 
 
 def test_mapper_is_abstract():
@@ -75,7 +75,7 @@ def test_mapper_is_abstract():
 
 
 def test_reason_not_read():
-    table = gems_mapper.load_gems_table(SAMPLE)
+    table = mapper_gems.load_gems_table(SAMPLE)
     assert table["glimmery"] == table["glowish"]
     assert all(len(gems) == 8 for gems in table.values())
 
@@ -89,21 +89,21 @@ def test_series_map_and_apply(mapper):
 
 
 def test_real_table_valid():
-    table = pd.read_csv(gems_mapper.LOOKUP_GEMS, keep_default_na=False)
-    assert set(gems_mapper.GEMS_COLS) <= set(table.columns)
+    table = pd.read_csv(mapper_gems.LOOKUP_GEMS, keep_default_na=False)
+    assert set(mapper_gems.GEMS_COLS) <= set(table.columns)
     assert table["term"].is_unique
-    weights = table[gems_mapper.GEMS_COLS]
+    weights = table[mapper_gems.GEMS_COLS]
     assert ((weights >= 0) & (weights <= 1)).all().all()
     sums = weights.sum(axis=1)
     assert ((sums.abs() < 1e-6) | ((sums - 1).abs() < 1e-6)).all()
 
 
 def test_real_table_has_ed_emotions():
-    table = gems_mapper.load_gems_table(gems_mapper.LOOKUP_GEMS)
+    table = mapper_gems.load_gems_table(mapper_gems.LOOKUP_GEMS)
     for term, gems in ED_EMOTIONS.items():
         assert table[term] == gems, term
-    assert gems_mapper.GemsMapper(table).to_vector("disgusted") is None
+    assert mapper_gems.GemsMapper(table).to_vector("disgusted") is None
 
 
 def test_real_table_size():
-    assert len(gems_mapper.load_gems_table(gems_mapper.LOOKUP_GEMS)) == 301
+    assert len(mapper_gems.load_gems_table(mapper_gems.LOOKUP_GEMS)) == 301
