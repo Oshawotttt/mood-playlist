@@ -37,6 +37,7 @@ English songs from MuSe that have lyrics. Songs without lyrics, instrumentals an
 | Genius lyrics dump (Kaggle, carlosgdcj) | Fallback lyrics, only if a mood ends up short of songs | not fetched |
 | Music4All (by request) | Second fallback | not requested |
 | EmpatheticDialogues (CC BY-NC) | Prompt encoder training data, ~25k situations, 32 emotions | `data/raw/empatheticdialogues/` |
+| NRC VAD Lexicon v2.1 (non-commercial research use, no redistribution) | Valence/arousal/dominance scores (−1..1) for 54,801 terms incl. multi-word | `data/mapping/map_vad_lexicon.txt` |
 
 `data/` is git-ignored: datasets are downloaded locally (size and licences). Lyrics are copyrighted and are never republished in the repo, report or demo.
 
@@ -62,6 +63,13 @@ Scripts named `clean_*` clean one raw source; `build_*` pick from or join cleane
 - [build_matched_lyrics.py](../scripts/build_matched_lyrics.py) picks one lyrics text per song: the match whose word content most uploads agree on, with ties going to LRCLIB's search order. Adds `lang`, the `langdetect` code (seed 0). Writes `lyrics/matched_lyrics_<run>.csv`, named after the input (`muse_all_*.jsonl` gives `matched_lyrics_all.csv`), with `lastfm_url, artist_name, track_name, album_name, has_lyrics, n_matches, n_agree, lrclib_id, lyrics, lang`. `lang` is `unknown` when langdetect raises and empty when `has_lyrics` is False.
 - [build_lyrics_with_muse_seeds.py](../scripts/build_lyrics_with_muse_seeds.py) keeps songs with English lyrics (`lang == "en"`; `unknown` is dropped) and adds cleaned MuSe's artist, track and seeds. A lyrics row whose `lastfm_url` is not in cleaned MuSe raises `ValueError`. Writes `lyrics/lyrics_with_muse_seeds.csv` (`lastfm_url, muse_artist, muse_track, lrclib_artist, lrclib_track, lrclib_album, lrclib_id, n_matches, n_agree, lyrics, seeds`).
 - [clean_ed.py](../scripts/clean_ed.py) keeps the first utterance of each EmpatheticDialogues conversation and cleans the situations (rules and order in ADR 0002). Writes `prompt/ed_clean.csv` (`split, conv_id, emotion, situation, first_utterance`): no situation without a letter, none repeated, none in more than one split. ED length outliers, case and typos are kept as is.
+
+**Mapping (`data/mapping/`)**: lookup tables, files named `map_*`. Only `map_vad_overrides.csv` is committed (`.gitignore` ignores the rest of `data/`, including the lexicon).
+
+- [map_vad.py](../scripts/map_vad.py): `load_lexicon`, `load_overrides`, `make_vad_mapper(lexicon, overrides)` returns a function from a seed or emotion to `(valence, arousal, dominance)`, usable in `Series.map` / `Series.apply`. Lookup order, first hit wins: exact, then every hyphen replaced by a space (`laid-back` to `laid back`), then override, else `None`. `make_vad_mapper` raises `ValueError` if an override's `lexicon_term` is not in the lexicon.
+- `map_vad_overrides.csv` (`term, lexicon_term`): 19 hand-written rows, each a seed with no lexicon entry and the lexicon word that stands in for it. `good-natured`, `elegiac` and `motoric` have no row and map to `None`.
+- Scores stay on the lexicon's −1..1 scale. VAD is a 3-dim shared space, an alternative/baseline to the named-mood space (probably GEMS).
+- Not done: no `parts_mean` (averaging the parts of a multi-part term gives wrong vectors, e.g. `child`+`like` valence 0.631 vs `childlike` 0.312), no lemmatisation or NLP library (inflected forms go through the overrides), no per-word vectors for lyrics or situation text. No build script or output tables yet; the function only.
 
 ## Status and findings so far
 
