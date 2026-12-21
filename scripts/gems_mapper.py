@@ -5,12 +5,13 @@ from common import LOOKUP_GEMS, Mapper
 GEMS_COLS = ["wonder", "tenderness", "nostalgia", "peacefulness",
              "power", "joyful_activation", "tension", "sadness"]
 
-Gems = tuple[float, float, float, float, float, float, float, float]
+Gems = tuple[float, ...]
 
 
 def load_gems_table(path=LOOKUP_GEMS) -> dict[str, Gems]:
     table = pd.read_csv(path, keep_default_na=False)
-    return {term: tuple(float(x) for x in row) for term, row in zip(table["term"], table[GEMS_COLS].itertuples(index=False))}
+    gems = table[GEMS_COLS].astype(float).to_numpy().tolist()
+    return {term: tuple(row) for term, row in zip(table["term"], gems)}
 
 
 class GemsMapper(Mapper):
