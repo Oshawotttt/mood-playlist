@@ -33,7 +33,7 @@ def label_lyrics(lyrics: pd.DataFrame, mapper: Mapper) -> pd.DataFrame:
 def parse_args():
     parser = argparse.ArgumentParser(description="Label each song with the mean vector of its MuSe seeds.")
     parser.add_argument("--mapper", choices=MAPPERS, required=True)
-    parser.add_argument("--input", type=Path, default=LYRICS_DIR / "lyrics_with_muse_seeds.csv",
+    parser.add_argument("--input", type=Path, default=LYRICS_DIR / "lyrics_with_muse_seeds_all.csv",
                         help="output of build_lyrics_with_muse_seeds.py")
     parser.add_argument("--output", type=Path, help="default: data/mapping/map_<mapper>_<input stem>.csv")
     return parser.parse_args()

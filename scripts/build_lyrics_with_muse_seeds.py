@@ -25,12 +25,18 @@ def combine(matched, muse):
     return out.loc[out["lang"] == "en", COLUMNS].reset_index(drop=True)
 
 
+def default_output(lrclib: Path) -> Path:
+    run = lrclib.stem.removeprefix("matched_lyrics_")
+    return LYRICS_DIR / f"lyrics_with_muse_seeds_{run}.csv"
+
+
 def parse_args():
     parser = argparse.ArgumentParser(description="Join LRCLIB lyrics with MuSe names and seeds.")
     parser.add_argument("--lrclib", type=Path, default=LYRICS_DIR / "matched_lyrics_all.csv",
                         help="output of build_matched_lyrics.py")
     parser.add_argument("--muse", type=Path, default=MUSE_CLEAN_CSV, help="cleaned MuSe CSV (output of clean_muse.py)")
-    parser.add_argument("--output", type=Path, default=LYRICS_DIR / "lyrics_with_muse_seeds.csv")
+    parser.add_argument("--output", type=Path,
+                        help="default: named after --lrclib, e.g. lyrics_with_muse_seeds_all.csv")
     return parser.parse_args()
 
 
@@ -38,7 +44,7 @@ def main():
     args = parse_args()
     matched = pd.read_csv(args.lrclib, dtype={"lrclib_id": "Int64"})
     out = combine(matched, load_muse(args.muse))
-    path = args.output
+    path = args.output or default_output(args.lrclib)
     path.parent.mkdir(parents=True, exist_ok=True)
     out.to_csv(path, index=False)
     no_lyrics = (~matched["has_lyrics"]).sum()

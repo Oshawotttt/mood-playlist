@@ -1,10 +1,11 @@
 import ast
+from pathlib import Path
 
 import pandas as pd
 import pytest
 
 import build_lyrics_with_muse_seeds as bll
-from common import MUSE_CLEAN_CSV
+from common import LYRICS_DIR, MUSE_CLEAN_CSV
 
 URL_A, URL_B, URL_C, URL_D, URL_E = (f"https://www.last.fm/music/x/_/{t}" for t in "abcde")
 
@@ -92,3 +93,11 @@ def test_main_prints_kept_and_dropped_counts(tmp_path, monkeypatch, capsys):
     assert "1/4 songs kept" in printed
     assert "1 dropped without lyrics" in printed
     assert "2 dropped as not English" in printed
+
+
+@pytest.mark.parametrize("lrclib, expected", [
+    ("matched_lyrics_all.csv", "lyrics_with_muse_seeds_all.csv"),
+    ("matched_lyrics_all_0-1000.csv", "lyrics_with_muse_seeds_all_0-1000.csv"),
+])
+def test_default_output_named_after_lrclib(lrclib, expected):
+    assert bll.default_output(Path("x") / lrclib) == LYRICS_DIR / expected

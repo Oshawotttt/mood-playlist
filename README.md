@@ -51,6 +51,16 @@ python scripts/fetch_lrclib.py --all --start 0 --end 30000
 
 ### Silver
 
+#### Prompt
+
+Prompt files, written to `data/interim/prompt/`.
+
+**ED situations.** Keeps the first utterance of each EmpatheticDialogues conversation and cleans the situations. Writes `ed_clean.csv`. Takes no arguments; prints how many rows each step dropped.
+
+```sh
+python scripts/clean_ed.py
+```
+
 #### Lyrics
 
 Song files, written to `data/interim/lyrics/`.
@@ -71,22 +81,12 @@ python scripts/build_matched_lyrics.py --input data/raw/lrclib/muse_all_0-1000.j
 
 - Keeps English songs with lyrics.
 - Adds MuSe's artist, track and seeds next to LRCLIB's artist, track and album.
-- Writes `lyrics_with_muse_seeds.csv`.
+- Writes `lyrics_with_muse_seeds_<run>.csv`, named after `--lrclib` (`matched_lyrics_all.csv` gives `lyrics_with_muse_seeds_all.csv`).
 - Takes `--lrclib PATH` (default `data/interim/lyrics/matched_lyrics_all.csv`), `--muse PATH` (default `data/interim/lyrics/muse_clean.csv`) and `--output PATH`.
 
 ```sh
 python scripts/build_lyrics_with_muse_seeds.py   # defaults
-python scripts/build_lyrics_with_muse_seeds.py --lrclib data/interim/lyrics/matched_lyrics_all_0-1000.csv --muse data/interim/lyrics/muse_clean.csv --output data/interim/lyrics/lyrics_with_muse_seeds_0-1000.csv
-```
-
-#### Prompt
-
-Prompt files, written to `data/interim/prompt/`.
-
-**ED situations.** Keeps the first utterance of each EmpatheticDialogues conversation and cleans the situations. Writes `ed_clean.csv`. Takes no arguments; prints how many rows each step dropped.
-
-```sh
-python scripts/clean_ed.py
+python scripts/build_lyrics_with_muse_seeds.py --lrclib data/interim/lyrics/matched_lyrics_all_0-1000.csv --muse data/interim/lyrics/muse_clean.csv   # lyrics_with_muse_seeds_all_0-1000.csv
 ```
 
 ### Mapping
@@ -109,10 +109,14 @@ Lookup tables used for mapping datasets' labels into the same vector space commi
 
 `label_lyrics.py` and `label_prompts.py` write the silver data with a VAD or GEMS label. Both take `--mapper vad|gems` (required), `--input PATH` and `--output PATH`.
 
-- `label_lyrics.py`: input defaults to `data/interim/lyrics/lyrics_with_muse_seeds.csv`. Each song is labelled with the mean of its seeds' vectors, skipping unmapped seeds. Output columns: `lastfm_url, lyrics, seeds, n_seeds, n_seeds_mapped` + the mapper's columns. Songs with no mapped seed are dropped and the count is printed.
+- `label_lyrics.py`: input defaults to `data/interim/lyrics/lyrics_with_muse_seeds_all.csv`. Each song is labelled with the mean of its seeds' vectors, skipping unmapped seeds. Output columns: `lastfm_url, lyrics, seeds, n_seeds, n_seeds_mapped` + the mapper's columns. Songs with no mapped seed are dropped and the count is printed.
+
+  ```sh
+  python scripts/label_lyrics.py --mapper gems --input data/interim/lyrics/lyrics_with_muse_seeds_all.csv
+  ```
+
 - `label_prompts.py`: input defaults to `data/interim/prompt/ed_clean.csv`. Each situation is labelled with its emotion's vector. Output columns: `split, conv_id, emotion, situation` + the mapper's columns. Situations whose emotion maps to `None` are dropped and the count is printed.
 
-```sh
-python scripts/label_lyrics.py --mapper gems    # data/mapping/map_gems_lyrics_with_muse_seeds.csv
-python scripts/label_prompts.py --mapper vad    # data/mapping/map_vad_ed_clean.csv
-```
+  ```sh
+  python scripts/label_prompts.py --mapper vad --input data/interim/prompt/ed_clean.csv
+  ```
