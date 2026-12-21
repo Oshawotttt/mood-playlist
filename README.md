@@ -26,7 +26,7 @@ mkdir -p data/raw
 curl -L https://dl.fbaipublicfiles.com/parlai/empatheticdialogues/empatheticdialogues.tar.gz | tar -xz -C data/raw
 ```
 
-**LRCLIB** ([API](https://lrclib.net), no key). Needs cleaned MuSe first: run `python scripts/clean_muse.py` (`--muse PATH`, default `data/raw/muse/muse_v3.csv`; `--output PATH`, default `data/interim/lyrics/muse_clean.csv`), which keeps one row per `spotify_id`. Searches LRCLIB for each cleaned MuSe song and appends to a file in `data/raw/lrclib/` named by the run: `muse_sample1000.jsonl`, `muse_all.jsonl`, and so on. About 1 song per second; re-runs skip cached songs and retry failed ones.
+**LRCLIB** ([API](https://lrclib.net), no key). Needs cleaned MuSe first: run `python scripts/clean_muse.py` (`--input PATH`, default `data/raw/muse/muse_v3.csv`; `--output PATH`, default `data/interim/lyrics/muse_clean.csv`), which keeps one row per `spotify_id`. Searches LRCLIB for each cleaned MuSe song and appends to a file in `data/raw/lrclib/` named by the run: `muse_sample1000.jsonl`, `muse_all.jsonl`, and so on. About 1 song per second; re-runs skip cached songs and retry failed ones.
 
 ```sh
 python scripts/fetch_lrclib.py               # first 1,000 cleaned MuSe rows -> muse_all_0-1000.jsonl

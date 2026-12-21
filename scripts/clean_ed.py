@@ -63,7 +63,7 @@ STEPS = [("no letter", drop_no_letter), ("lazy", drop_lazy), ("in more than one 
 
 
 def clean_situations(ed):
-    ed = ed.assign(situation=ed["situation"].str.strip())
+    ed["situation"] = ed["situation"].str.strip()
     for name, step in STEPS:
         before = len(ed)
         ed = step(ed)

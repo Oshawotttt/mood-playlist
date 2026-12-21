@@ -27,7 +27,7 @@ def test_group_becomes_one_row_with_seed_union_and_most_tagged_row():
     assert len(out) == 1
     row = out.iloc[0]
     assert (row["lastfm_url"], row["track"], row["number_of_emotion_tags"]) == ("u2", "Always: Your Way", 6)
-    assert row["seeds"] == ["optimistic", "driving", "calm"]
+    assert row["seeds"] == ["calm", "driving", "optimistic"]
 
 
 def test_tie_keeps_first_row_in_file_order():
@@ -62,12 +62,12 @@ def test_main_writes_output_readable_by_load_muse(tmp_path, monkeypatch):
         ("u2", "A:", ["optimistic"], 6, "S1"),
         ("u3", "B", ["calm"], 2, None),
     ).to_csv(raw_csv, index=False)
-    monkeypatch.setattr("sys.argv", ["clean_muse.py", "--muse", str(raw_csv), "--output", str(output)])
+    monkeypatch.setattr("sys.argv", ["clean_muse.py", "--input", str(raw_csv), "--output", str(output)])
     clean_muse.main()
     out = load_muse(output)
     assert out.columns.tolist() == COLUMNS
     assert out["lastfm_url"].tolist() == ["u2", "u3"]
-    assert out["seeds"].tolist() == [["optimistic", "driving"], ["calm"]]
+    assert out["seeds"].tolist() == [["driving", "optimistic"], ["calm"]]
 
 
 @pytest.mark.skipif(not MUSE_CSV.exists(), reason="raw MuSe not downloaded")
