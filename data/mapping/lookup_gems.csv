@@ -43,8 +43,8 @@ cerebral,0.6,0,0,0.4,0,0,0,0,Intellectual and absorbing: fascination (wonder) wi
 cheerful,0,0,0,0,0,1,0,0,Cheer is joyful activation.
 child-like,0.2,0.4,0,0,0,0.4,0,0,Innocent play: tenderness and joy with a sense of wonder.
 circular,0,0,0,0,0,0,0,0,Dropped: describes song structure not a feeling. All-zero row means skip.
-clinical,0,0,0,0.6,0,0,0.4,0,Cool and detached: still and unemotional (peacefulness) with a cold edge (tension).
-cold,0,0,0,0,0,0,0.5,0.5,Emotionally distant: sadness with an unwelcoming edge (tension).
+clinical,0,0,0,0.5,0,0,0.5,0,Cool and detached: emotionally flat (peacefulness) with a cold sterile edge (tension).
+cold,0,0,0,0.3,0,0,0.5,0.2,Emotionally distant: like clinical but more unwelcoming (tension) with some bleakness (sadness).
 comic,0,0,0,0,0,1,0,0,Humour and fun are joyful activation.
 complex,0,0,0,0,0,0,0,0,Dropped: describes musical structure not a feeling. All-zero row means skip.
 confident,0,0,0,0,1,0,0,0,Feeling strong and capable is GEMS power.
@@ -67,7 +67,7 @@ disappointed,0,0,0,0,0,0,0,1,Let-down feeling is sadness.
 disgusted,0,0,0,0,0,0,0,0,Dropped: revulsion has no GEMS counterpart and neither tension nor power describes it. All-zero row means skip.
 distraught,0,0,0,0,0,0,0.4,0.6,Deeply upset: grief (sadness) with agitation (tension).
 dramatic,0.2,0,0,0,0.5,0,0.3,0,Heightened emotion: power with suspense (tension) and awe (wonder).
-dreamy,0.5,0,0,0.5,0,0,0,0,Floating reverie: wonder with calm (peacefulness).
+dreamy,0.3,0,0.4,0.3,0,0,0,0,Dreamy is a GEMS nostalgia item; floating reverie adds wonder and calm (peacefulness).
 driving,0,0,0,0,0.6,0.4,0,0,Relentless forward momentum (power) with energy (joyful activation).
 druggy,0.5,0,0,0.3,0,0,0.2,0,Altered hazy state: wonder with drowsy calm and a disorienting edge (tension).
 earnest,0,0.6,0,0,0.4,0,0,0,Sincere and heartfelt (tenderness) with conviction (power).
@@ -123,7 +123,7 @@ hedonistic,0,0.2,0,0,0,0.8,0,0,Pleasure seeking is joyful activation; some sensu
 hopeful,0,0,0,0.4,0,0.6,0,0,Positive looking-forward (joyful activation) with calm reassurance (peacefulness).
 hostile,0,0,0,0,0.4,0,0.6,0,Antagonistic threat (tension) with aggression (power).
 humorous,0,0,0,0,0,1,0,0,Humour is joyful activation.
-hungry,0,0,0,0,0,0,0,0,Dropped: the tag describes drive or style rather than a feeling GEMS covers. All-zero row means skip.
+hungry,0,0,0,0,0.6,0,0.4,0,Driving desire: striving force (power) with restless craving (tension).
 hymn-like,0.2,0.3,0,0.5,0,0,0,0,Like a hymn: calm reverence with devotion (tenderness) and awe (wonder). Transcendence was dropped.
 hyper,0,0,0,0,0,0.7,0.3,0,Overexcited: high energy (joyful activation) with restless jitter (tension).
 hypnotic,0.6,0,0,0.4,0,0,0,0,Trance-inducing: absorbing wonder with steady calm (peacefulness).
@@ -160,7 +160,7 @@ martial,0,0,0,0,1,0,0,0,Military might is power.
 meandering,0.3,0,0,0.7,0,0,0,0,Wandering and unhurried: calm with drifting curiosity (wonder).
 mechanical,0,0,0,0,0,0,0,0,Dropped: describes rigid rhythm or sound not a feeling. All-zero row means skip.
 meditative,0.2,0,0,0.8,0,0,0,0,Contemplative calm (peacefulness) with absorption (wonder).
-melancholy,0,0,0.2,0,0,0,0,0.8,Pensive sadness with wistful memory (nostalgia).
+melancholy,0,0,0.5,0,0,0,0,0.5,Melancholic is a GEMS nostalgia item; everyday use adds sadness. Split equally.
 mellow,0,0,0,1,0,0,0,0,Soft relaxed calm is peacefulness.
 menacing,0,0,0,0,0.2,0,0.8,0,Threat is tension; some looming force (power).
 messy,0,0,0,0,0,0,0,0,Dropped: describes loose sound or production not a feeling. All-zero row means skip.
@@ -198,7 +198,7 @@ poignant,0,0.3,0.2,0,0,0,0,0.5,Touching sorrow: sadness with tenderness and memo
 positive,0,0,0,0.3,0,0.7,0,0,Upbeat feeling: joy (joyful activation) with contentment (peacefulness).
 powerful,0,0,0,0,1,0,0,0,Direct match to GEMS power.
 precious,0.2,0.8,0,0,0,0,0,0,Treasured and delicate: tenderness with admiration (wonder).
-prepared,0,0,0,0,1,0,0,0,Ready and in control is GEMS power.
+prepared,0,0,0,0.2,0.8,0,0,0,Ready and in control is GEMS power; some settled calm (peacefulness).
 proud,0,0,0,0,0.7,0.3,0,0,Feeling accomplished and strong (power) with elation (joyful activation).
 provocative,0,0,0,0,0.5,0,0.5,0,Deliberately challenging: boldness (power) and tension in equal parts.
 pure,0,0.4,0,0.6,0,0,0,0,Clean and innocent: calm with gentleness (tenderness).
@@ -293,7 +293,7 @@ virile,0,0,0,0,1,0,0,0,Masculine vigour is power.
 visceral,0,0,0,0,0.6,0,0.4,0,Gut-level rawness: force (power) with intensity (tension).
 volatile,0,0,0,0,0.4,0,0.6,0,Explosive instability: tension with force (power).
 warm,0,0.7,0,0.3,0,0,0,0,Warmth is tenderness; some comfort (peacefulness).
-weary,0,0,0,0.3,0,0,0,0.7,Tired and worn: sadness with low energy (peacefulness).
+weary,0,0,0,0,0,0,0.3,0.7,Tired and worn: sadness with strain (tension). Not peacefulness: tiredness is not serene.
 whimsical,0.4,0,0,0,0,0.6,0,0,Fanciful play: fun (joyful activation) with wonder.
 wintry,0,0,0.2,0.3,0,0,0,0.5,Cold winter mood: bleakness (sadness) with stillness (peacefulness) and memory (nostalgia).
 wistful,0,0,0.7,0,0,0,0,0.3,Wistful longing: nostalgia with sadness.
