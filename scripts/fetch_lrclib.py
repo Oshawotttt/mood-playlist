@@ -7,12 +7,12 @@ import urllib.parse
 import urllib.request
 from urllib.error import HTTPError, URLError
 
-from common import RAW, SAMPLE_SEED, SAMPLE_SIZE, load_muse, muse_sample
+from common import MUSE_CLEAN_CSV, RAW, SAMPLE_SEED, SAMPLE_SIZE, load_muse, muse_sample
 
 LRCLIB_DIR = RAW / "lrclib"
 LYRIC_FIELDS = {"plainLyrics", "syncedLyrics", "lyricsfile"}
 REQUIRED_COLS = ["lastfm_url", "artist", "track"]
-DEFAULT_RANGE = (0, 1000)  # with no arguments: the first 1,000 MuSe rows, as muse_all_0-1000.jsonl
+DEFAULT_RANGE = (0, 1000)  # with no arguments: the first 1,000 cleaned MuSe rows, as muse_all_0-1000.jsonl
 
 
 def norm(name):
@@ -110,8 +110,9 @@ def parse_args():
 
 
 def select_songs(args):
-    """Return the songs to fetch and the cache file name for them."""
-    muse = load_muse()
+    """Return the songs to fetch and the cache file name for them. Reads cleaned MuSe (run clean_muse.py first),
+    so --start/--end count cleaned row positions."""
+    muse = load_muse(MUSE_CLEAN_CSV)
     songs = muse if args.sample is None else muse_sample(muse, args.sample)
     name = "muse_all" if args.sample is None else f"muse_sample{args.sample}"
     if args.start is None and args.end is None:
