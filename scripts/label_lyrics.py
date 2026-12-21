@@ -6,8 +6,7 @@ from pathlib import Path
 import pandas as pd
 
 from common import LYRICS_DIR, MAPPING, Mapper
-from map_gems import GemsMapper, load_gems_table
-from map_vad import VadMapper, load_lexicon, load_overrides
+from mappers import MAPPERS, load_mapper
 
 BASE_COLS = ["lastfm_url", "lyrics", "seeds", "n_seeds", "n_seeds_mapped"]
 
@@ -33,7 +32,7 @@ def label_lyrics(lyrics: pd.DataFrame, mapper: Mapper) -> pd.DataFrame:
 
 def parse_args():
     parser = argparse.ArgumentParser(description="Label each song with the mean vector of its MuSe seeds.")
-    parser.add_argument("--mapper", choices=["vad", "gems"], required=True)
+    parser.add_argument("--mapper", choices=MAPPERS, required=True)
     parser.add_argument("--input", type=Path, default=LYRICS_DIR / "lyrics_with_muse_seeds.csv",
                         help="output of build_lyrics_with_muse_seeds.py")
     parser.add_argument("--output", type=Path, help="default: data/mapping/map_<mapper>_<input stem>.csv")
@@ -42,10 +41,7 @@ def parse_args():
 
 def main():
     args = parse_args()
-    if args.mapper == "vad":
-        mapper = VadMapper(load_lexicon(), load_overrides())
-    else:
-        mapper = GemsMapper(load_gems_table())
+    mapper = load_mapper(args.mapper)
 
     lyrics = pd.read_csv(args.input)
     lyrics["seeds"] = lyrics["seeds"].apply(ast.literal_eval)
