@@ -4,6 +4,7 @@ data/*
 data/mapping/*
 !data/mapping/lookup_vad_overrides.csv
 !data/mapping/lookup_gems.csv
+!data/direct-mapping/
 
 # Python / Jupyter
 __pycache__/

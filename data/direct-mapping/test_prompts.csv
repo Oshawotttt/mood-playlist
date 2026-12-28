@@ -1,0 +1,101 @@
+partition,split,conv_id,emotion,situation,wonder,tenderness,nostalgia,peacefulness,power,joyful_activation,tension,sadness
+ideal,test,hit:691_conv:1382,impressed,"My dad worked his ass off at a job he didn't enjoy, doing back breaking work. Always amazed that he was able to do that as long as he did.",1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+ideal,test,hit:2143_conv:4287,impressed,"I was watching a kid skateboarding and he pulled of a jump and trick that really rather blew me away, considering his age.",1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+ideal,test,hit:9541_conv:19082,impressed,i was really amazed to see the devolpment of new technology these days compared to past years,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+ideal,test,hit:4574_conv:9148,surprised,"I have never been more shocked the night my fiance proposed to me. We were at a concert and during a special song he got down on one knee and asked me to marry him. Of course, I said yes!",0.6,0.0,0.0,0.0,0.0,0.0,0.4,0.0
+ideal,test,hit:7968_conv:15936,surprised,My friends threw an unexpected birthday party for me. I thought they'd forgotten.,0.6,0.0,0.0,0.0,0.0,0.0,0.4,0.0
+ideal,test,hit:513_conv:1026,grateful,I have been thinking that I really love my mother. She does her best to still provide for me to this day.,0.0,0.7,0.0,0.3,0.0,0.0,0.0,0.0
+ideal,test,hit:11140_conv:22281,caring,I feel protective of my children. I love them more than anything in this world.,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+ideal,test,hit:5011_conv:10022,faithful,My husband is the most faithful person I know.  I have many health problems and he just shows complete love and faithfulness to me no matter what,0.0,0.6,0.0,0.4,0.0,0.0,0.0,0.0
+ideal,test,hit:10372_conv:20744,caring,"I've been trying to be extra supportive towards my husband. His mom is dying, and he is working long hours on top of it.",0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+ideal,test,hit:4776_conv:9553,grateful,I am so grateful for my wife,0.0,0.7,0.0,0.3,0.0,0.0,0.0,0.0
+ideal,test,hit:469_conv:939,nostalgic,"Whenever I hear certain songs, it brings back so many memories. Mostly of when I was young and dumb staying up late with friends.",0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+ideal,test,hit:735_conv:1470,nostalgic,Today I've been listening to all my favorite songs from when I was in my early twenties.,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+ideal,test,hit:4799_conv:9599,nostalgic,I recently heard In The Air Tonight by Phil Collins.  I reminded me of my childhood back in the 80's.,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+ideal,test,hit:7753_conv:15506,nostalgic,I was listening to a throwback hits playlist and it brought back some good memories,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+ideal,test,hit:4701_conv:9402,nostalgic,"I really miss the old days when I lived in California by the ocean. In the evening we would take the dog and some wine to the beach and catch the sunset. Gosh, I really miss those times.",0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+ideal,test,hit:10137_conv:20274,content,Everyday I go to a job I enjoy and come home to a wife I love. My life is in a good spot right now.,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0
+ideal,test,hit:9045_conv:18090,content,I was laying in bed getting ready to fall asleep when I realized just how happy I was. I felt so peacful,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0
+ideal,test,hit:11437_conv:22874,content,"I was sitting on the couch after a long day. My family was all happy, watching tv together. Everything just felt right.",0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0
+ideal,test,hit:10285_conv:20571,content,I have a weekend of nothing but relaxation planned for this weekend.,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0
+ideal,test,hit:6064_conv:12129,content,We recently went on vacation to the beach and it was so great. We really enjoyed the time to relax and lie on the beach.,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0
+ideal,test,hit:10333_conv:20666,confident,"I feel great these days. With my new album coming out, I feel as powerful as ever.",0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+ideal,test,hit:5578_conv:11157,confident,I feel ready to take on this school year and pass with flying colors!,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+ideal,test,hit:7868_conv:15737,confident,I feel so much better about life in general since hitting the gym!,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+ideal,test,hit:7765_conv:15531,proud,I recently hit a new personal record at the gym!,0.0,0.0,0.0,0.0,0.7,0.3,0.0,0.0
+ideal,test,hit:4973_conv:9947,proud,"i felt really proud when i won my poker tournament, there was a lot of people so it was really hard",0.0,0.0,0.0,0.0,0.7,0.3,0.0,0.0
+ideal,test,hit:6716_conv:13432,excited,I am going to a concert in a few weeks. One my favorite bands is playing and the starting act is great too.,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+ideal,test,hit:3588_conv:7177,excited,I recently went on a road trip with some friends. We had a great time and posted up on the beach.,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+ideal,test,hit:9584_conv:19169,anticipating,"I just bought a ticket to britney spears live show in vegas, It is in 3 months, I cannot wait!",0.0,0.0,0.0,0.0,0.0,0.6,0.4,0.0
+ideal,test,hit:6122_conv:12245,excited,"We finally were able to go back to the beach for vacation! We were so thrilled and happy to do that, it was great!",0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+ideal,test,hit:8842_conv:17684,excited,I'm going skydiving for the first time!,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+ideal,test,hit:7443_conv:14887,anxious,"Im so nervous, have a big exam coming up. I hope I do good.",0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0
+ideal,test,hit:6076_conv:12153,apprehensive,I've got a job interview set up for next week and I'm really nervous!,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0
+ideal,test,hit:7465_conv:14930,apprehensive,"I have to give a speech on Thursday, I am so nervous. Giving speeches is one of my least favorite thigns to do.",0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0
+ideal,test,hit:9021_conv:18043,anxious,Tomorrow I start my new job teaching kids. I really hope it goes well!,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0
+ideal,test,hit:5573_conv:11146,afraid,School is starting up soon and I'm worried I may not be able to keep up with all of the homework.,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0
+ideal,test,hit:3846_conv:7693,sad,My long term boyfriend and I broke up recently. I'm so lost right now.,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+ideal,test,hit:9272_conv:18544,lonely,"I broke up with my boyfriend last week, and nothing is the same without him",0.0,0.0,0.3,0.0,0.0,0.0,0.0,0.7
+ideal,test,hit:452_conv:905,lonely,"I went through a divorce, I had to leave my husband and daughter behind. It broke my heart and I felt so alone.",0.0,0.0,0.3,0.0,0.0,0.0,0.0,0.7
+ideal,test,hit:2741_conv:5482,sentimental,i was heartbroken when my dad passed away.. still not over it.,0.0,0.4,0.6,0.0,0.0,0.0,0.0,0.0
+ideal,test,hit:8815_conv:17630,lonely,My wife has been out of the country for 2 months for school.  It's been a little tough being alone at home ever night.,0.0,0.0,0.3,0.0,0.0,0.0,0.0,0.7
+mixed,test,hit:2829_conv:5659,anticipating,"I am waiting to take a big test coming up! I feel prepared, yet I am anxious.",0.0,0.0,0.0,0.0,0.0,0.6,0.4,0.0
+mixed,test,hit:11483_conv:22967,apprehensive,"I decided to go back to school this year. I'm was pretty hesitant at first, but now I'm excited about learning more!",0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0
+mixed,test,hit:7068_conv:14137,sentimental,"A time that I was feeling a bit nostalgic, was this last vacation a few weeks ago. It made me think of the last vacation with my father, before he passed away.",0.0,0.4,0.6,0.0,0.0,0.0,0.0,0.0
+mixed,test,hit:6377_conv:12755,sentimental,"I have a watch of my grandfather's that my father gave me. He passed away, but when I look at the watch I remember all the good times we had.",0.0,0.4,0.6,0.0,0.0,0.0,0.0,0.0
+mixed,test,hit:3579_conv:7158,sad,"I felt so devastated whenever it's been time to say goodbye to any of our dogs. I've been grateful for their time with us, but so sad when it's time for them to go.",0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+mixed,test,hit:10955_conv:21910,nostalgic,"Watching my two daughters playing volley ball with their team makes me remember all the games I played in with my friends. I miss playing very much, but I have great memories.",0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+mixed,test,hit:7110_conv:14220,anxious,"I was feeling a bit apprehensive lately, since my children are going back to school. One to college, the other to high school. They grow up so fast!",0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0
+mixed,test,hit:11103_conv:22207,joyful,One time I had to give a presentation in order to get my master's degree. It was very stressful but I passed and was able to graduate,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+mixed,test,hit:9424_conv:18848,anticipating,I have a job interview next week. I'm hoping for the best but not getting my hopes up too much. I really need a new job,0.0,0.0,0.0,0.0,0.0,0.6,0.4,0.0
+mixed,test,hit:4866_conv:9732,jealous,I am slightly jealous of the time our new baby gets with my wife.  I understand the purpose and will deal with it but I also miss her too.,0.0,0.0,0.0,0.0,0.0,0.0,0.5,0.5
+implicit,test,hit:6684_conv:13368,devastated,my brother would've turned 34 today,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+implicit,test,hit:1220_conv:2440,proud,"My wife was able to get a job with Microsoft, and she didn't even need a 4-year degree!",0.0,0.0,0.0,0.0,0.7,0.3,0.0,0.0
+implicit,test,hit:352_conv:705,joyful,"I wnet home, and my wife surpises me with a picture of our future baby.",0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+implicit,test,hit:9470_conv:18940,nostalgic,Me and my friend used to play nintendo all day long,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+implicit,test,hit:10918_conv:21837,content,I was sitting here petting my cat on my lap,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0
+implicit,test,hit:2236_conv:4472,hopeful,I was waiting to hear back about a job interview I went on.,0.0,0.0,0.0,0.4,0.0,0.6,0.0,0.0
+implicit,test,hit:11333_conv:22666,anxious,I had a video job interview.,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0
+implicit,test,hit:12272_conv:24544,prepared,I am going camping tomorrow. The car is already packed!,0.0,0.0,0.0,0.2,0.8,0.0,0.0,0.0
+implicit,test,hit:5362_conv:10725,jealous,I have seen some pictures of friends of mine traveling around Italy,0.0,0.0,0.0,0.0,0.0,0.0,0.5,0.5
+implicit,test,hit:3936_conv:7872,grateful,Parents took me out for birthday dinner,0.0,0.7,0.0,0.3,0.0,0.0,0.0,0.0
+short,test,hit:890_conv:1781,joyful,Thank God it's friday,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+short,test,hit:143_conv:286,content,my baby is sleeping,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0
+short,test,hit:9735_conv:19470,nostalgic,Listening to old music,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+short,test,hit:3992_conv:7985,lonely,Alone in a car,0.0,0.0,0.3,0.0,0.0,0.0,0.0,0.7
+short,test,hit:8592_conv:17185,anxious,Wondering about the future,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0
+short,test,hit:4200_conv:8400,sad,I miss my family,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+short,test,hit:4005_conv:8010,hopeful,Hoping for job promotion,0.0,0.0,0.0,0.4,0.0,0.6,0.0,0.0
+short,test,hit:3712_conv:7424,proud,Accepted to Engineering program,0.0,0.0,0.0,0.0,0.7,0.3,0.0,0.0
+short,test,hit:10278_conv:20556,confident,Running uphill miles.,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+short,test,hit:2626_conv:5253,impressed,she traveled all by herself,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+noisy,test,hit:1841_conv:3682,grateful,my husband God a job!!,0.0,0.7,0.0,0.3,0.0,0.0,0.0,0.0
+noisy,test,hit:6197_conv:12394,nostalgic,"i moved to a new house recently, but i really miss my other house very much. i hope i get to feeel the way i use to feel in my other house",0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+noisy,test,hit:4993_conv:9987,proud,"i felt really good the day i gratuated ffrom highschool, i was hard but i manage to do it",0.0,0.0,0.0,0.0,0.7,0.3,0.0,0.0
+noisy,test,hit:2796_conv:5592,excited,i have been more happy when my girl proposed to me,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+noisy,test,hit:1176_conv:2353,caring,I acre for others when they are sick,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+noisy,test,hit:8189_conv:16379,annoyed,it really annoys me wheen my little brother throws food on the table and eats with his mouth open just to bothern me,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0
+noisy,test,hit:2013_conv:4027,nostalgic,I went back to my home where I grew up and a flood of good memories came bavk to me. I had so many fun times with my best friends when I was a child.,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+noisy,test,hit:1723_conv:3447,faithful,i am very faithful because my attitude is good,0.0,0.6,0.0,0.4,0.0,0.0,0.0,0.0
+noisy,test,hit:3478_conv:6956,anxious,Bills and mortgage payments are comming up.  I am working hard to make sure I can satisfy them.,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0
+noisy,test,hit:3680_conv:7361,afraid,i was so afraid of going in my barn because I got stung by a wasp last year in my neck.,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0
+contrast,test,hit:2352_conv:4704,hopeful,"Even though I failed my driving test 2 times, I was encouraged and passed on my third try!",0.0,0.0,0.0,0.4,0.0,0.6,0.0,0.0
+contrast,test,hit:11972_conv:23945,joyful,My 50th birthday just passed. I was trying to ignore it but my family ended up having a surprise party for me. It was such a happy night. Made me realize I should embrace my age and not ignore it.,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+contrast,test,hit:2032_conv:4065,ashamed,"I had a job interview yesterday that I thought went really well, but it didn't. They just emailed me back and told me that I didn't get the job.",0.0,0.0,0.0,0.0,0.0,0.0,0.4,0.6
+contrast,test,hit:7027_conv:14055,devastated,Last year we lost our home of 20 years to a house fire. We lost all of our belongings but thankfully nobody was hurt.,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+contrast,test,hit:5842_conv:11684,surprised,"Last year when I turned 40, I was trying to keep things very low key because I wasn't feeling great about getting older. My kids planned a party for me that I didn't know about and invited all my friends and family. It really was just what I needed to cheer me up.",0.6,0.0,0.0,0.0,0.0,0.0,0.4,0.0
+contrast,test,hit:8894_conv:17788,disappointed,"A friend was supposed to come an visit me this Summer, but he got a job up North and had to cancel. I had so been looking forward to his visit.",0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+contrast,test,hit:7758_conv:15516,anticipating,"After over a year of living in absolute misery due to my upstairs neighbors, I'm finally moving to another apartment. I absolutely can't wait. Even if my new neighbors are a bit loud, they'll be nothing like this lot!",0.0,0.0,0.0,0.0,0.0,0.6,0.4,0.0
+contrast,test,hit:8129_conv:16259,lonely,I recently moved from California to North Carolina. It was ok while my friend (who drove me across the country) was here. But after he left I realized I knew absolutely nobody. It was not a good feeling.,0.0,0.0,0.3,0.0,0.0,0.0,0.0,0.7
+contrast,test,hit:7217_conv:14435,excited,"I won a free trip to Florida. It's not the best vacation, but I'll take it for free.",0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+contrast,test,hit:11083_conv:22167,lonely,I was going to go to the movies with a bunch of friends. But they all bailed on me and now I have to go alone.,0.0,0.0,0.3,0.0,0.0,0.0,0.0,0.7
+poor_fit,test,hit:136_conv:273,disappointed,"I went to buy a 42 inch tv at walmart, the billboard says 299 usd, it was at 399 usd after taxes.",0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+poor_fit,test,hit:5450_conv:10900,disgusted,I made me a bowl of cereal today and when i started eating i realized milk was spoiled,,,,,,,,
+poor_fit,test,hit:12240_conv:24480,annoyed,Having a toothache is irritating,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0
+poor_fit,test,hit:9830_conv:19660,disgusted,"I left my dog alone in the house when I went to get the mail. While I was gone she got in the cat box and ate the cat poop, super gross.",,,,,,,,
+poor_fit,test,hit:6154_conv:12308,annoyed,It was super hot last night so we had the windows open and there was this HUGE fly that kept buzzing around the room,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0
+poor_fit,test,hit:10120_conv:20241,embarrassed,I didn't notice that I had a sock stuck to the back of my shirt all day!,0.0,0.0,0.0,0.0,0.0,0.0,0.6,0.4
+poor_fit,test,hit:4822_conv:9645,disappointed,i went all the way to that whole foods store and they didn't have ground bison,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+poor_fit,test,hit:8874_conv:17749,embarrassed,I went to work with my pants inside out.,0.0,0.0,0.0,0.0,0.0,0.0,0.6,0.4
+poor_fit,test,hit:9428_conv:18857,joyful,My new upholstery/carpet cleaner arrived today. I am so very happy it's here as my living room rug needs a good clean!,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+poor_fit,test,hit:3719_conv:7439,prepared,I tucked my work uniform in and had my name badge on,0.0,0.0,0.0,0.2,0.8,0.0,0.0,0.0
