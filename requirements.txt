@@ -1,0 +1,10 @@
+# scripts and tests
+pandas>=3.0
+langdetect>=1.0.9
+pytest>=9.0
+
+# EDA notebooks in proposal/
+numpy>=2.5
+matplotlib>=3.11
+pyarrow>=26.0
+kagglehub>=1.0

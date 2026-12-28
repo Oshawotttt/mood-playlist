@@ -1,0 +1,8 @@
+term	valence	arousal	dominance
+sad	-0.800	-0.300	-0.400
+happy	0.900	0.500	0.400
+laid back	0.400	-0.600	0.100
+null	-0.100	-0.200	-0.300
+drive	0.300	0.700	0.600
+driving	0.200	0.600	0.500
+space	0.100	-0.100	0.000

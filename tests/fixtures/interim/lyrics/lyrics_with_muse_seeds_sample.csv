@@ -1,0 +1,4 @@
+lastfm_url,muse_artist,muse_track,lrclib_artist,lrclib_track,lrclib_album,lrclib_id,n_matches,n_agree,lyrics,seeds
+https://www.last.fm/music/x/_/a,artist a,track a,Artist A,Track A,Album A,101,3,3,dummy lyrics a,"['sad', 'calm', 'crunchy']"
+https://www.last.fm/music/x/_/b,artist b,track b,Artist B,Track B,Album B,102,2,1,dummy lyrics b,['happy']
+https://www.last.fm/music/x/_/c,artist c,track c,Artist C,Track C,Album C,103,1,1,dummy lyrics c,"['crunchy', 'not-a-seed']"

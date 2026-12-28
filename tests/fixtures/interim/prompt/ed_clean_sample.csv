@@ -1,0 +1,5 @@
+split,conv_id,emotion,situation,first_utterance
+train,hit:0_conv:1,sad,Made up: my plant died.,Made up first utterance one.
+train,hit:1_conv:2,disgusted,Made up: the fridge smelled.,Made up first utterance two.
+valid,hit:2_conv:4,afraid,Made up: a noise at night.,Made up first utterance three.
+test,hit:3_conv:6,joyful,Made up: I passed the exam.,Made up first utterance four.
